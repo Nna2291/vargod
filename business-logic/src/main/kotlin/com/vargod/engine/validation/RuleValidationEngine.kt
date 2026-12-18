@@ -20,17 +20,22 @@ import com.vargod.engine.ValidationEngine
 class RuleValidationEngine(
     private val constraintRules: ConstraintRuleRegistry,
 ) : ValidationEngine {
-
-    override fun validate(values: Map<String, Any>, validators: List<Validator>): List<ValidationResult> =
+    override fun validate(
+        values: Map<String, Any>,
+        validators: List<Validator>,
+    ): List<ValidationResult> =
         validators.map { v ->
-            val (ruleType, params) = resolve(v) ?: return@map fail(
-                v, "CONSTRAINT validator '${v.name}' missing 'type' in rules"
-            )
-            val rule = try {
-                constraintRules.getByType(ruleType)
-            } catch (e: IllegalArgumentException) {
-                return@map fail(v, e.message ?: "Unknown rule type '$ruleType'")
-            }
+            val (ruleType, params) =
+                resolve(v) ?: return@map fail(
+                    v,
+                    "CONSTRAINT validator '${v.name}' missing 'type' in rules",
+                )
+            val rule =
+                try {
+                    constraintRules.getByType(ruleType)
+                } catch (e: IllegalArgumentException) {
+                    return@map fail(v, e.message ?: "Unknown rule type '$ruleType'")
+                }
             try {
                 if (rule.check(values, params)) pass(v) else fail(v, "Constraint '$ruleType' violated")
             } catch (e: IllegalArgumentException) {
@@ -43,11 +48,16 @@ class RuleValidationEngine(
      * самим Validator.checkType. Чтобы передать имя целевого поля в RangeRule,
      * добавляем в params служебное поле `field` из Validator.targetField.
      */
-    private fun resolve(v: Validator): Pair<String, Map<String, Any>>? = when (v.checkType) {
-        ValidatorType.RANGE -> RangeRule.TYPE to (v.rules + mapOf("field" to v.targetField))
-        ValidatorType.CONSTRAINT -> (v.rules["type"] as? String)?.let { it to v.rules }
-    }
+    private fun resolve(v: Validator): Pair<String, Map<String, Any>>? =
+        when (v.checkType) {
+            ValidatorType.RANGE -> RangeRule.TYPE to (v.rules + mapOf("field" to v.targetField))
+            ValidatorType.CONSTRAINT -> (v.rules["type"] as? String)?.let { it to v.rules }
+        }
 
     private fun pass(v: Validator) = ValidationResult(ValidationStatus.PASS, null, v.id)
-    private fun fail(v: Validator, msg: String) = ValidationResult(ValidationStatus.FAIL, msg, v.id)
+
+    private fun fail(
+        v: Validator,
+        msg: String,
+    ) = ValidationResult(ValidationStatus.FAIL, msg, v.id)
 }

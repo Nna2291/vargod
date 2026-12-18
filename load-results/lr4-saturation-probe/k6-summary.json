@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "med": 0,
+            "max": 1052.923293,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.030833,
+            "avg": 0.409368516606953,
+            "min": 0
+        },
+        "iteration_duration": {
+            "min": 0.145625,
+            "med": 0.37464549999999996,
+            "max": 1073.3455,
+            "p(90)": 0.7304161,
+            "p(95)": 1.336170649999999,
+            "p(99)": 4.47519273,
+            "avg": 1.0434864805769175
+        },
+        "http_req_blocked": {
+            "med": 0.002333,
+            "max": 1052.954751,
+            "p(90)": 0.005875,
+            "p(95)": 0.010084,
+            "p(99)": 0.0680833,
+            "avg": 0.4135893027219455,
+            "min": 0.000625
+        },
+        "http_reqs": {
+            "count": 284971,
+            "rate": 1423.644888426984
+        },
+        "data_sent": {
+            "count": 123109424,
+            "rate": 615024.3435114109
+        },
+        "http_req_waiting": {
+            "med": 0.279375,
+            "max": 170.009375,
+            "p(90)": 0.549334,
+            "p(95)": 0.9859585,
+            "p(99)": 3.9351082999999987,
+            "avg": 0.5082353702096034,
+            "min": 0
+        },
+        "data_received": {
+            "count": 141375948,
+            "rate": 706279.3958568383
+        },
+        "checks": {
+            "passes": 284971,
+            "fails": 0,
+            "value": 1
+        },
+        "vus_max": {
+            "value": 1500,
+            "min": 1500,
+            "max": 1500
+        },
+        "http_req_sending": {
+            "min": 0.001917,
+            "med": 0.007042,
+            "max": 30.167709,
+            "p(90)": 0.01825,
+            "p(95)": 0.026375,
+            "p(99)": 0.070583,
+            "avg": 0.01438662592684814
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 115
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_duration": {
+            "avg": 0.5630900382495195,
+            "min": 0.040292,
+            "med": 0.317042,
+            "max": 171.108458,
+            "p(90)": 0.62525,
+            "p(95)": 1.157916499999997,
+            "p(99)": 4.205845599999994
+        },
+        "http_req_receiving": {
+            "med": 0.02,
+            "max": 35.438458,
+            "p(90)": 0.070417,
+            "p(95)": 0.095459,
+            "p(99)": 0.21175,
+            "avg": 0.04046804211305713,
+            "min": 0.00425
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 284971,
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.040292,
+            "med": 0.317042,
+            "max": 171.108458,
+            "p(90)": 0.62525,
+            "p(95)": 1.157916499999997,
+            "p(99)": 4.205845599999994,
+            "avg": 0.5630900382495195
+        },
+        "iterations": {
+            "count": 284970,
+            "rate": 1423.6398926734216
+        }
+    },
+    "setup_data": {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhN2MxY2FhMC04ZGMzLTRkYTAtYTZmYS1hZDhhMTk2MmVjZjIiLCJhdWQiOiJ2YXJnb2QtYXBpIiwicm9sZSI6IlJFU0VBUkNIRVIiLCJpc3MiOiJ2YXJnb2QiLCJleHAiOjE3OTc1Nzk0MjksImlhdCI6MTc5NzU3NTgyOSwiZW1haWwiOiJsb2FkLXRlc3QtMTc5NzU3NTgyOTc4NEBleGFtcGxlLnRlc3QifQ.MMWfEyzv9u9npCpDWc-yhbluRWbZZleLx-5dUi0eOXY"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "groups": {},
+                "checks": {
+                        "test user authenticated or registered": {
+                            "path": "::setup::test user authenticated or registered",
+                            "id": "4c3cc1e5208c49d121cad6410c53679a",
+                            "passes": 1,
+                            "fails": 0,
+                            "name": "test user authenticated or registered"
+                        }
+                    },
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a"
+            }
+        },
+        "checks": {
+            "authenticated user returned": {
+                "name": "authenticated user returned",
+                "path": "::authenticated user returned",
+                "id": "e1ce9571c64e2f5a4fcb2f987bb8e543",
+                "passes": 284970,
+                "fails": 0
+            }
+        }
+    }
+}

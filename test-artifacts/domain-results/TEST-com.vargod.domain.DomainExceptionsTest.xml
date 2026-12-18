@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vargod.domain.DomainExceptionsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-26T21:40:11" hostname="450178dc11ef" time="0.058">
+  <properties/>
+  <testcase name="AuthorizationException carries message()" classname="com.vargod.domain.DomainExceptionsTest" time="0.009"/>
+  <testcase name="NotFoundException carries entity name and id()" classname="com.vargod.domain.DomainExceptionsTest" time="0.002"/>
+  <testcase name="ValidationException aggregates failure messages()" classname="com.vargod.domain.DomainExceptionsTest" time="0.002"/>
+  <testcase name="IllegalExperimentStateException carries message()" classname="com.vargod.domain.DomainExceptionsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

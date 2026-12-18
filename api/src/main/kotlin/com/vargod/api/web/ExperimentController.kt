@@ -27,8 +27,9 @@ import java.util.UUID
 @RestController
 @RequestMapping("/api/experiments")
 @Tag(name = "Experiments", description = "Вычислительные эксперименты: создание, запуск, публикация")
-class ExperimentController(private val experimentService: ExperimentService) {
-
+class ExperimentController(
+    private val experimentService: ExperimentService,
+) {
     private val log = LoggerFactory.getLogger(ExperimentController::class.java)
 
     /** scope=public — публичные эксперименты; scope=mine — эксперименты пользователя. */
@@ -37,17 +38,20 @@ class ExperimentController(private val experimentService: ExperimentService) {
     fun list(
         @RequestParam(defaultValue = "public") scope: String,
         currentUser: CurrentUser?,
-    ): List<Experiment> = when (scope) {
-        "mine" -> {
-            val user = currentUser ?: throw AuthorizationException("Для scope=mine требуется вход")
-            experimentService.listByUser(user.id)
+    ): List<Experiment> =
+        when (scope) {
+            "mine" -> {
+                val user = currentUser ?: throw AuthorizationException("Для scope=mine требуется вход")
+                experimentService.listByUser(user.id)
+            }
+            else -> experimentService.listPublic()
         }
-        else -> experimentService.listPublic()
-    }
 
     @Operation(summary = "Получить эксперимент по ID")
     @GetMapping("/{id}")
-    fun get(@PathVariable id: UUID): Experiment = experimentService.getById(id)
+    fun get(
+        @PathVariable id: UUID,
+    ): Experiment = experimentService.getById(id)
 
     @Operation(summary = "Создать эксперимент (требуется JWT)")
     @PostMapping
@@ -61,7 +65,10 @@ class ExperimentController(private val experimentService: ExperimentService) {
 
     @Operation(summary = "Запустить численную симуляцию эксперимента")
     @PostMapping("/{id}/run")
-    fun run(@PathVariable id: UUID, currentUser: CurrentUser): Experiment {
+    fun run(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ): Experiment {
         log.info("Действие пользователя {}: запуск симуляции эксперимента {}", currentUser.email, id)
         experimentService.runSimulation(id)
         return experimentService.getById(id)
@@ -69,14 +76,20 @@ class ExperimentController(private val experimentService: ExperimentService) {
 
     @Operation(summary = "Опубликовать эксперимент (сделать видимым гостям)")
     @PostMapping("/{id}/publish")
-    fun publish(@PathVariable id: UUID, currentUser: CurrentUser): Experiment {
+    fun publish(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ): Experiment {
         log.info("Действие пользователя {}: публикация эксперимента {}", currentUser.email, id)
         return experimentService.publish(id, currentUser.id)
     }
 
     @Operation(summary = "Снять публичность с эксперимента (только владелец)")
     @PostMapping("/{id}/unpublish")
-    fun unpublish(@PathVariable id: UUID, currentUser: CurrentUser): Experiment {
+    fun unpublish(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ): Experiment {
         log.info("Действие пользователя {}: снятие публичности эксперимента {}", currentUser.email, id)
         return experimentService.unpublish(id, currentUser.id)
     }

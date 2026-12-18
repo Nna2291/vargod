@@ -5,5 +5,6 @@ import java.util.UUID
 
 interface ModelService {
     fun listAll(): List<ModelTemplate>
+
     fun getById(id: UUID): ModelTemplate
 }

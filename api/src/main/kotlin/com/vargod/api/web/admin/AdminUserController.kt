@@ -34,7 +34,6 @@ class AdminUserController(
     private val userService: UserService,
     private val auditLogService: AuditLogService,
 ) {
-
     private val log = LoggerFactory.getLogger(AdminUserController::class.java)
 
     @Operation(summary = "Список всех пользователей")
@@ -44,7 +43,10 @@ class AdminUserController(
     @Operation(summary = "Создать пользователя с заданной ролью")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    fun create(@RequestBody req: CreateUserRequest, currentUser: CurrentUser): UserView {
+    fun create(
+        @RequestBody req: CreateUserRequest,
+        currentUser: CurrentUser,
+    ): UserView {
         val role = parseRole(req.role)
         val user = adminUserService.create(req.email, req.password, role)
         log.info("Admin {} создал пользователя {} (role={})", currentUser.email, user.email, user.role)
@@ -81,7 +83,10 @@ class AdminUserController(
     @Operation(summary = "Удалить пользователя (нельзя себя самого)")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun delete(@PathVariable id: UUID, currentUser: CurrentUser) {
+    fun delete(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ) {
         // Снимок email до удаления — чтобы попасть в audit_log.payload.
         val target = userService.getById(id)
         adminUserService.delete(actorId = currentUser.id, targetId = id)
@@ -95,11 +100,12 @@ class AdminUserController(
         )
     }
 
-    private fun parseRole(raw: String): Role = try {
-        Role.valueOf(raw.uppercase())
-    } catch (e: IllegalArgumentException) {
-        throw IllegalArgumentException("Unknown role '$raw'. Allowed: ${Role.values().joinToString()}")
-    }
+    private fun parseRole(raw: String): Role =
+        try {
+            Role.valueOf(raw.uppercase())
+        } catch (e: IllegalArgumentException) {
+            throw IllegalArgumentException("Unknown role '$raw'. Allowed: ${Role.values().joinToString()}")
+        }
 
     private fun toUser(cu: CurrentUser) = userService.getById(cu.id)
 }

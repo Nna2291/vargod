@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vargod.api.behavior.RunCucumberTest" tests="3" skipped="1" failures="0" errors="0" timestamp="2026-11-26T21:42:14" hostname="769a16faee4b" time="0.991">
+  <properties/>
+  <testcase name="A registered researcher can log in and call a protected endpoint" classname="com.vargod.api.behavior.RunCucumberTest" time="0.785"/>
+  <testcase name="Invalid credentials are rejected and logged" classname="com.vargod.api.behavior.RunCucumberTest" time="0.204"/>
+  <testcase name="Second factor, attempt limit, recovery and planned password change" classname="com.vargod.api.behavior.RunCucumberTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -10,12 +10,28 @@ spring:
   application:
     name: vargod-api
 
-# Логирование: и в консоль, и в файл (как в технологическом UI).
+# Логирование переключается конфигурацией окружения. INFO — обычный режим,
+# DEBUG — расширенный режим для сравнения в ЛР6.
 logging:
   file:
     name: logs/vargod-api.log
   level:
-    com.vargod: DEBUG
+    com.vargod: ${VARGOD_LOG_LEVEL:INFO}
+
+# OpenTelemetry через Micrometer Tracing. Для локальной разработки экспорт
+# выключен; при включении трассы отправляются в OTLP collector (Jaeger в Compose).
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  tracing:
+    enabled: ${VARGOD_TRACING_ENABLED:false}
+    sampling:
+      probability: ${VARGOD_TRACING_SAMPLE_PROBABILITY:1.0}
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
 
 # OpenAPI / Swagger UI. UI открывается на /swagger-ui.html, JSON-спецификация
 # на /v3/api-docs. SecurityConfig пермиссит оба пути без аутентификации.

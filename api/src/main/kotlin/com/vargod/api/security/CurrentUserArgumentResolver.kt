@@ -21,7 +21,6 @@ import java.util.UUID
  */
 @Component
 class CurrentUserArgumentResolver : HandlerMethodArgumentResolver {
-
     override fun supportsParameter(parameter: MethodParameter): Boolean =
         parameter.parameterType == CurrentUser::class.java
 
@@ -31,16 +30,19 @@ class CurrentUserArgumentResolver : HandlerMethodArgumentResolver {
         webRequest: NativeWebRequest,
         binderFactory: WebDataBinderFactory?,
     ): CurrentUser? {
-        val auth = SecurityContextHolder.getContext().authentication as? JwtAuthenticationToken
-            ?: return null
+        val auth =
+            SecurityContextHolder.getContext().authentication as? JwtAuthenticationToken
+                ?: return null
         val jwt = auth.token as Jwt
         val sub = jwt.subject ?: return null
         return CurrentUser(
             id = UUID.fromString(sub),
             email = jwt.getClaimAsString("email") ?: "",
-            role = jwt.getClaimAsString("role")
-                ?.let { runCatching { Role.valueOf(it) }.getOrNull() }
-                ?: Role.RESEARCHER,
+            role =
+                jwt
+                    .getClaimAsString("role")
+                    ?.let { runCatching { Role.valueOf(it) }.getOrNull() }
+                    ?: Role.RESEARCHER,
         )
     }
 }

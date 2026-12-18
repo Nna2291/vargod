@@ -1,0 +1,38 @@
+api-1  | 
+api-1  |   .   ____          _            __ _ _
+api-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+api-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+api-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+api-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+api-1  |  =========|_|==============|___/=/_/_/_/
+api-1  | 
+api-1  |  :: Spring Boot ::                (v3.3.5)
+api-1  | 
+api-1  | 2026-12-18T06:51:31.250Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.VargodApiApplicationKt    : Starting VargodApiApplicationKt v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+api-1  | 2026-12-18T06:51:31.253Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.VargodApiApplicationKt    : No active profile set, falling back to 1 default profile: "default"
+api-1  | 2026-12-18T06:51:33.235Z  INFO 1 --- [vargod-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+api-1  | 2026-12-18T06:51:33.246Z  INFO 1 --- [vargod-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+api-1  | 2026-12-18T06:51:33.246Z  INFO 1 --- [vargod-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+api-1  | 2026-12-18T06:51:33.278Z  INFO 1 --- [vargod-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+api-1  | 2026-12-18T06:51:33.278Z  INFO 1 --- [vargod-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1923 ms
+api-1  | 2026-12-18T06:51:33.486Z  INFO 1 --- [vargod-api] [           main] com.vargod.config.ConfigLoader           : Конфигурация загружена из источника: значения по умолчанию (файл не найден)
+api-1  | 2026-12-18T06:51:33.490Z  INFO 1 --- [vargod-api] [           main] com.vargod.config.ConfigLoader           : Параметры конфигурации: db.url=jdbc:postgresql://db:5432/vargod, simulation.maxStep=1.0, jwt.ttl=3600s, adminBootstrap=disabled, cors=[http://localhost:5173, http://localhost:8081]
+api-1  | 2026-12-18T06:51:33.510Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.config.ServiceConfig      : Инициализация: подключение к БД jdbc:postgresql://db:5432/vargod
+api-1  | 2026-12-18T06:51:33.839Z  INFO 1 --- [vargod-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://db:5432/vargod (PostgreSQL 16.16)
+api-1  | 2026-12-18T06:51:33.886Z  INFO 1 --- [vargod-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.023s)
+api-1  | 2026-12-18T06:51:33.912Z  INFO 1 --- [vargod-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 7
+api-1  | 2026-12-18T06:51:33.917Z  INFO 1 --- [vargod-api] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+api-1  | 2026-12-18T06:51:33.926Z  INFO 1 --- [vargod-api] [           main] c.v.repository.jdbc.SchemaInitializer    : Схема БД актуализирована Flyway: применено миграций 0, начиная с 7
+api-1  | 2026-12-18T06:51:33.965Z  INFO 1 --- [vargod-api] [           main] com.vargod.repository.jdbc.DataSeeder    : БД уже содержит все эталонные модели — заполнение пропущено
+api-1  | 2026-12-18T06:51:33.966Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.config.ServiceConfig      : Хранилище данных готово
+api-1  | 2026-12-18T06:51:34.017Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.config.ServiceConfig      : Движок симуляции настроен: maxStep=1.0
+api-1  | 2026-12-18T06:51:34.521Z  INFO 1 --- [vargod-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+api-1  | 2026-12-18T06:51:34.817Z  INFO 1 --- [vargod-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+api-1  | 2026-12-18T06:51:34.843Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.VargodApiApplicationKt    : Started VargodApiApplicationKt in 4.236 seconds (process running for 4.787)
+api-1  | 2026-12-18T06:51:34.873Z  INFO 1 --- [vargod-api] [           main] com.vargod.api.config.AdminBootstrap     : AdminBootstrap: VARGOD_ADMIN_EMAIL/PASSWORD не заданы — пропускаю.
+api-1  | 2026-12-18T06:51:36.201Z  INFO 1 --- [vargod-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+api-1  | 2026-12-18T06:51:36.202Z  INFO 1 --- [vargod-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+api-1  | 2026-12-18T06:51:36.203Z  INFO 1 --- [vargod-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+api-1  | 2026-12-18T06:51:37.517Z  INFO 1 --- [vargod-api] [nio-8080-exec-5] c.vargod.service.impl.AuthServiceImpl    : Зарегистрирован пользователь load-test-1797576697240@example.test с ролью RESEARCHER
+api-1  | 2026-12-18T06:51:37.555Z  INFO 1 --- [vargod-api] [nio-8080-exec-5] com.vargod.api.web.AuthController        : Регистрация: load-test-1797576697240@example.test
+canceled

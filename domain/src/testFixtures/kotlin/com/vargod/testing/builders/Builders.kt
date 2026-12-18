@@ -13,24 +13,18 @@ import com.vargod.testing.TestTime
 import java.time.Instant
 import java.util.UUID
 
-/*
- * Test Data Builder (Nat Pryce): у каждого поля есть разумное значение по умолчанию,
- * тест переопределяет только то, что важно для проверяемого поведения:
- *
- *     val experiment = anExperiment().ownedBy(owner).asPublic().build()
- *
- * Так тест не ломается при добавлении нового поля в сущность (устойчивость
- * к рефакторингу), а из кода видно, какие данные значимы для теста.
- * Фабричные функции anExperiment(), aModelTemplate() и т.п. — точка входа в builder.
- */
-
 private fun shortId(): String = UUID.randomUUID().toString().take(8)
 
 fun aParameterSet() = ParameterSetBuilder()
+
 fun aSimulationResult() = SimulationResultBuilder()
+
 fun anExperiment() = ExperimentBuilder()
+
 fun aModelTemplate() = ModelTemplateBuilder()
+
 fun aValidator() = ValidatorBuilder()
+
 fun aCreateExperimentRequest() = CreateExperimentRequestBuilder()
 
 class ParameterSetBuilder {
@@ -41,9 +35,19 @@ class ParameterSetBuilder {
     private var step: Double = 1.0
 
     fun withId(id: UUID) = apply { this.id = id }
+
     fun withValues(values: Map<String, Double>) = apply { this.values = values }
+
     fun withValues(vararg values: Pair<String, Double>) = apply { this.values = mapOf(*values) }
-    fun withTimeRange(tStart: Double, tEnd: Double) = apply { this.tStart = tStart; this.tEnd = tEnd }
+
+    fun withTimeRange(
+        tStart: Double,
+        tEnd: Double,
+    ) = apply {
+        this.tStart = tStart
+        this.tEnd = tEnd
+    }
+
     fun withStep(step: Double) = apply { this.step = step }
 
     fun build() = ParameterSet(id, values, tStart, tEnd, step)
@@ -56,9 +60,19 @@ class SimulationResultBuilder {
     private var createdAt: Instant = TestTime.NOW
 
     fun withId(id: UUID) = apply { this.id = id }
+
     fun withTimePoints(vararg t: Double) = apply { this.timePoints = t.toList() }
-    fun withSeries(name: String, vararg values: Double) = apply { this.variables = this.variables + (name to values.toList()) }
+
+    fun withSeries(
+        name: String,
+        vararg values: Double,
+    ) = apply {
+        this.variables =
+            this.variables + (name to values.toList())
+    }
+
     fun withVariables(variables: Map<String, List<Double>>) = apply { this.variables = variables }
+
     fun createdAt(instant: Instant) = apply { this.createdAt = instant }
 
     fun build() = SimulationResult(id, timePoints, variables, createdAt)
@@ -77,35 +91,54 @@ class ExperimentBuilder {
     private var validatorSnapshot: List<Validator> = emptyList()
 
     fun withId(id: UUID) = apply { this.id = id }
+
     fun named(name: String?) = apply { this.name = name }
+
     fun withStatus(status: ExperimentStatus) = apply { this.status = status }
+
     fun pending() = withStatus(ExperimentStatus.PENDING)
+
     fun running() = withStatus(ExperimentStatus.RUNNING)
+
     fun failed() = withStatus(ExperimentStatus.FAILED)
+
     fun completed(result: SimulationResult = aSimulationResult().build()) =
-        apply { this.status = ExperimentStatus.COMPLETED; this.result = result }
+        apply {
+            this.status = ExperimentStatus.COMPLETED
+            this.result = result
+        }
+
     fun asPublic() = apply { this.isPublic = true }
+
     fun asPrivate() = apply { this.isPublic = false }
+
     fun ownedBy(userId: UUID) = apply { this.userId = userId }
+
     fun forModel(modelTemplateId: UUID) = apply { this.modelTemplateId = modelTemplateId }
+
     fun withParameterSet(parameterSet: ParameterSet?) = apply { this.parameterSet = parameterSet }
+
     fun withoutParameterSet() = withParameterSet(null)
+
     fun withResult(result: SimulationResult?) = apply { this.result = result }
+
     fun createdAt(instant: Instant) = apply { this.createdAt = instant }
+
     fun withValidatorSnapshot(validators: List<Validator>) = apply { this.validatorSnapshot = validators }
 
-    fun build() = Experiment(
-        id = id,
-        name = name,
-        status = status,
-        isPublic = isPublic,
-        userId = userId,
-        modelTemplateId = modelTemplateId,
-        parameterSet = parameterSet,
-        result = result,
-        createdAt = createdAt,
-        validatorSnapshot = validatorSnapshot,
-    )
+    fun build() =
+        Experiment(
+            id = id,
+            name = name,
+            status = status,
+            isPublic = isPublic,
+            userId = userId,
+            modelTemplateId = modelTemplateId,
+            parameterSet = parameterSet,
+            result = result,
+            createdAt = createdAt,
+            validatorSnapshot = validatorSnapshot,
+        )
 }
 
 class ModelTemplateBuilder {
@@ -120,29 +153,45 @@ class ModelTemplateBuilder {
     private var recommendedAbsTol: Double? = null
 
     fun withId(id: UUID) = apply { this.id = id }
-    fun withCode(code: String) = apply { this.code = code; this.name = "Model $code" }
+
+    fun withCode(code: String) =
+        apply {
+            this.code = code
+            this.name = "Model $code"
+        }
+
     fun named(name: String) = apply { this.name = name }
+
     fun withDescription(description: String?) = apply { this.description = description }
+
     fun withSolverType(solverType: String) = apply { this.solverType = solverType }
+
     fun withValidators(vararg validators: Validator) = apply { this.validators = validators.toList() }
+
     fun withValidators(validators: List<Validator>) = apply { this.validators = validators }
-    fun withSolverHints(maxStep: Double?, relTol: Double?, absTol: Double?) = apply {
+
+    fun withSolverHints(
+        maxStep: Double?,
+        relTol: Double?,
+        absTol: Double?,
+    ) = apply {
         this.recommendedMaxStep = maxStep
         this.recommendedRelTol = relTol
         this.recommendedAbsTol = absTol
     }
 
-    fun build() = ModelTemplate(
-        id = id,
-        code = code,
-        name = name,
-        description = description,
-        solverType = solverType,
-        validators = validators,
-        recommendedMaxStep = recommendedMaxStep,
-        recommendedRelTol = recommendedRelTol,
-        recommendedAbsTol = recommendedAbsTol,
-    )
+    fun build() =
+        ModelTemplate(
+            id = id,
+            code = code,
+            name = name,
+            description = description,
+            solverType = solverType,
+            validators = validators,
+            recommendedMaxStep = recommendedMaxStep,
+            recommendedRelTol = recommendedRelTol,
+            recommendedAbsTol = recommendedAbsTol,
+        )
 }
 
 class ValidatorBuilder {
@@ -154,9 +203,13 @@ class ValidatorBuilder {
     private var rules: Map<String, Any> = mapOf("min" to 0.0)
 
     fun withId(id: UUID) = apply { this.id = id }
+
     fun named(name: String) = apply { this.name = name }
+
     fun targeting(field: String) = apply { this.targetField = field }
+
     fun withTargetKind(kind: ValidatorTargetKind) = apply { this.targetKind = kind }
+
     fun withRules(rules: Map<String, Any>) = apply { this.rules = rules }
 
     /** RANGE-валидатор поля [field]; null-граница не записывается в rules. */
@@ -170,28 +223,31 @@ class ValidatorBuilder {
         this.checkType = ValidatorType.RANGE
         this.targetField = field
         this.name = "range[$field]"
-        this.rules = buildMap {
-            min?.let { put("min", it) }
-            max?.let { put("max", it) }
-            if (minExclusive) put("minExclusive", true)
-            if (maxExclusive) put("maxExclusive", true)
-        }
+        this.rules =
+            buildMap {
+                min?.let { put("min", it) }
+                max?.let { put("max", it) }
+                if (minExclusive) put("minExclusive", true)
+                if (maxExclusive) put("maxExclusive", true)
+            }
     }
 
-    /** CONSTRAINT-валидатор: тип правила кладётся в rules["type"], как это делает DataSeeder. */
-    fun constraint(type: String, params: Map<String, Any> = emptyMap()) = apply {
+    fun constraint(
+        type: String,
+        params: Map<String, Any> = emptyMap(),
+    ) = apply {
         this.checkType = ValidatorType.CONSTRAINT
         this.targetField = "*"
         this.name = "constraint[$type]"
         this.rules = mapOf("type" to type) + params
     }
 
-    /** CONSTRAINT-валидатор без rules["type"] — заведомо некорректная конфигурация. */
-    fun constraintWithoutType(params: Map<String, Any> = emptyMap()) = apply {
-        this.checkType = ValidatorType.CONSTRAINT
-        this.targetField = "*"
-        this.rules = params
-    }
+    fun constraintWithoutType(params: Map<String, Any> = emptyMap()) =
+        apply {
+            this.checkType = ValidatorType.CONSTRAINT
+            this.targetField = "*"
+            this.rules = params
+        }
 
     fun build() = Validator(id, name, checkType, targetKind, targetField, rules)
 }
@@ -205,11 +261,26 @@ class CreateExperimentRequestBuilder {
     private var step: Double = 1.0
 
     fun named(name: String?) = apply { this.name = name }
+
     fun forModel(modelTemplateId: UUID) = apply { this.modelTemplateId = modelTemplateId }
+
     fun withParameters(parameters: Map<String, Double>) = apply { this.parameters = parameters }
+
     fun withParameters(vararg parameters: Pair<String, Double>) = apply { this.parameters = mapOf(*parameters) }
-    fun withParameter(name: String, value: Double) = apply { this.parameters = this.parameters + (name to value) }
-    fun withTimeRange(tStart: Double, tEnd: Double) = apply { this.tStart = tStart; this.tEnd = tEnd }
+
+    fun withParameter(
+        name: String,
+        value: Double,
+    ) = apply { this.parameters = this.parameters + (name to value) }
+
+    fun withTimeRange(
+        tStart: Double,
+        tEnd: Double,
+    ) = apply {
+        this.tStart = tStart
+        this.tEnd = tEnd
+    }
+
     fun withStep(step: Double) = apply { this.step = step }
 
     fun build() = CreateExperimentRequest(name, modelTemplateId, parameters, tStart, tEnd, step)

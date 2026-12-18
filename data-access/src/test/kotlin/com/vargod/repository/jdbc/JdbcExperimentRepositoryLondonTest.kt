@@ -35,11 +35,16 @@ import javax.sql.DataSource
 @DisplayName("JdbcExperimentRepository — London style (mocked JDBC)")
 @ExtendWith(MockKExtension::class)
 class JdbcExperimentRepositoryLondonTest {
-
     @MockK private lateinit var dataSource: DataSource
-    @MockK(relaxUnitFun = true) private lateinit var connection: Connection
-    @MockK(relaxUnitFun = true) private lateinit var statement: PreparedStatement
-    @MockK(relaxUnitFun = true) private lateinit var resultSet: ResultSet
+
+    @MockK(relaxUnitFun = true)
+    private lateinit var connection: Connection
+
+    @MockK(relaxUnitFun = true)
+    private lateinit var statement: PreparedStatement
+
+    @MockK(relaxUnitFun = true)
+    private lateinit var resultSet: ResultSet
 
     private lateinit var sut: JdbcExperimentRepository
 

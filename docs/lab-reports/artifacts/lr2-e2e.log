@@ -1,0 +1,6 @@
+api-1  | 2026-11-26T21:49:02.993Z  WARN 1 --- [vargod-api] [io-8080-exec-10] c.vargod.service.impl.AuthServiceImpl    : Неуспешная попытка входа: неверный пароль для e2e-1795729742-1@example.test
+api-1  | 2026-11-26T21:49:02.998Z  WARN 1 --- [vargod-api] [io-8080-exec-10] com.vargod.api.web.ApiExceptionHandler   : 401 UNAUTHORIZED: Invalid email or password
+api-1  | 2026-11-26T21:49:43.137Z  WARN 1 --- [vargod-api] [io-8080-exec-10] c.vargod.service.impl.AuthServiceImpl    : Неуспешная попытка входа: неверный пароль для e2e-1795729782-1@example.test
+api-1  | 2026-11-26T21:49:43.138Z  WARN 1 --- [vargod-api] [io-8080-exec-10] com.vargod.api.web.ApiExceptionHandler   : 401 UNAUTHORIZED: Invalid email or password
+api-1  | 2026-11-26T21:51:49.925Z  WARN 1 --- [vargod-api] [nio-8080-exec-6] c.vargod.service.impl.AuthServiceImpl    : Неуспешная попытка входа: неверный пароль для bdd-6f2f5f3f-14cb-443e-a30a-8818167646fb@example.test
+api-1  | 2026-11-26T21:51:49.964Z  WARN 1 --- [vargod-api] [nio-8080-exec-6] com.vargod.api.web.ApiExceptionHandler   : 401 UNAUTHORIZED: Invalid email or password

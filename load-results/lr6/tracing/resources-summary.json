@@ -1,0 +1,112 @@
+{
+  "vargod-api-1": {
+    "cpu": {
+      "min": 4.64,
+      "max": 42.09,
+      "median": 16.42
+    },
+    "ram": {
+      "min": 236.6,
+      "max": 289.1,
+      "median": 275.95
+    },
+    "read": {
+      "min": 217000.0,
+      "max": 221000.0,
+      "median": 221000.0
+    },
+    "write": {
+      "min": 0.0,
+      "max": 119000.0,
+      "median": 69600.0
+    }
+  },
+  "vargod-jaeger-1": {
+    "cpu": {
+      "min": 0.01,
+      "max": 6.57,
+      "median": 0.175
+    },
+    "ram": {
+      "min": 12.56,
+      "max": 167.6,
+      "median": 123.6
+    },
+    "read": {
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0
+    },
+    "write": {
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0
+    }
+  },
+  "vargod-geolocation-mock-1": {
+    "cpu": {
+      "min": 0.07,
+      "max": 0.27,
+      "median": 0.12
+    },
+    "ram": {
+      "min": 75.09,
+      "max": 75.96,
+      "median": 75.18
+    },
+    "read": {
+      "min": 2460000.0,
+      "max": 2460000.0,
+      "median": 2460000.0
+    },
+    "write": {
+      "min": 512000.0,
+      "max": 553000.0,
+      "median": 528000.0
+    }
+  },
+  "vargod-db-1": {
+    "cpu": {
+      "min": 0.0,
+      "max": 1.5,
+      "median": 0.46499999999999997
+    },
+    "ram": {
+      "min": 35.19,
+      "max": 35.23,
+      "median": 35.2
+    },
+    "read": {
+      "min": 9400000.0,
+      "max": 9400000.0,
+      "median": 9400000.0
+    },
+    "write": {
+      "min": 56900000.0,
+      "max": 57000000.0,
+      "median": 57000000.0
+    }
+  },
+  "vargod-k6-run-4f2745c68035": {
+    "cpu": {
+      "min": 2.2,
+      "max": 7.82,
+      "median": 5.28
+    },
+    "ram": {
+      "min": 30.36,
+      "max": 39.42,
+      "median": 34.84
+    },
+    "read": {
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0
+    },
+    "write": {
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0
+    }
+  }
+}

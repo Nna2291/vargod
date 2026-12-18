@@ -1,0 +1,104 @@
+>>> JDK: /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home (Java 17)
+>>> ./gradlew unitTests --no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :business-logic:checkKotlinGradlePluginConfigurationErrors
+> Task :domain:checkKotlinGradlePluginConfigurationErrors
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava NO-SOURCE
+> Task :business-logic:compileKotlin UP-TO-DATE
+> Task :business-logic:compileJava NO-SOURCE
+> Task :business-logic:processResources NO-SOURCE
+> Task :business-logic:classes UP-TO-DATE
+> Task :domain:compileTestFixturesKotlin UP-TO-DATE
+> Task :domain:compileTestFixturesJava NO-SOURCE
+> Task :business-logic:compileTestKotlin UP-TO-DATE
+> Task :business-logic:compileTestJava NO-SOURCE
+> Task :business-logic:processTestResources NO-SOURCE
+> Task :business-logic:testClasses UP-TO-DATE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+> Task :domain:processTestFixturesResources UP-TO-DATE
+> Task :domain:testFixturesClasses UP-TO-DATE
+> Task :domain:testFixturesJar UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :business-logic:test
+[:business-logic:test] tests: 15, passed: 15, failed: 0, skipped: 0
+[:business-logic:test] test JVM processes: 1 (maxParallelForks=1, forkEvery=0, junit threads=1)
+    pid 45567: test classes=1, tests=15, threads=1
+
+> Task :business-logic:jacocoTestReport
+> Task :data-access:checkKotlinGradlePluginConfigurationErrors
+> Task :data-access:compileKotlin UP-TO-DATE
+> Task :data-access:compileJava NO-SOURCE
+> Task :data-access:processResources UP-TO-DATE
+> Task :data-access:classes UP-TO-DATE
+> Task :data-access:compileTestKotlin UP-TO-DATE
+> Task :data-access:compileTestJava NO-SOURCE
+> Task :data-access:processTestResources NO-SOURCE
+> Task :data-access:testClasses UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :data-access:test
+[:data-access:test] tests: 15, passed: 15, failed: 0, skipped: 0
+[:data-access:test] test JVM processes: 1 (maxParallelForks=1, forkEvery=0, junit threads=1)
+    pid 45621: test classes=2, tests=15, threads=1
+
+> Task :data-access:jacocoTestReport
+> Task :unitTests
+
+> Task :coverageSummary
+
+================================================================================================
+Coverage (JaCoCo), основные классы ЛР1                                        Lines     Branches
+================================================================================================
+MODULE :business-logic  (lines 72/148, branches 21/66)                        48,6%        31,8%
+    engine.ode.OdeSimulationEngine                                             0,0%         0,0%
+    engine.validation.RuleValidationEngine                                     0,0%         0,0%
+    service.impl.ExperimentServiceImpl                                        94,7%        70,0%
+------------------------------------------------------------------------------------------------
+MODULE :data-access  (lines 248/286, branches 47/66)                          86,7%        71,2%
+    repository.jdbc.ExperimentRow                                            100,0%          n/a
+    repository.jdbc.JdbcExperimentRepository                                  96,0%        75,0%
+    repository.jdbc.JsonCodec                                                 71,9%          n/a
+    repository.jdbc.JsonCodec.Companion                                      100,0%          n/a
+    repository.jdbc.ResultSetMappersKt                                        56,3%        33,3%
+------------------------------------------------------------------------------------------------
+TOTAL  (lines 320/434, branches 68/132)                                       73,7%        51,5%
+================================================================================================
+
+
+> Task :downloadAllure UP-TO-DATE
+> Task :api:copyCategories NO-SOURCE
+> Task :app-cli:copyCategories NO-SOURCE
+> Task :business-logic:copyCategories NO-SOURCE
+> Task :data-access:copyCategories NO-SOURCE
+> Task :domain:copyCategories NO-SOURCE
+
+> Task :allureAggregateReport FAILED
+Allure: Target directory /Users/nikolaynefedov/vargod/build/reports/allure-report/allureAggregateReport for the report is already in use, add a '--clean' option to overwrite
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':allureAggregateReport'.
+> Process 'command '/Users/nikolaynefedov/vargod/build/allure/commandline/bin/allure'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 23s
+20 actionable tasks: 9 executed, 11 up-to-date
+
+================================ Отчёты ================================
+Тесты (HTML, по модулям):  */build/reports/tests/test/index.html
+Покрытие (HTML):          */build/reports/jacoco/test/html/index.html
+Allure:                   build/reports/allure-report/allureAggregateReport/index.html
+  (открывать через HTTP:  python3 -m http.server 8090 --directory build/reports/allure-report/allureAggregateReport)
+Учёт процессов/потоков:   */build/test-processes/test/*.pid
+========================================================================

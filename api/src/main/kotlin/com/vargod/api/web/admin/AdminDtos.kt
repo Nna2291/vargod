@@ -12,8 +12,15 @@ import java.util.UUID
 //  Admin: пользователи
 // ============================================================
 
-data class CreateUserRequest(val email: String, val password: String, val role: String)
-data class ChangeRoleRequest(val role: String)
+data class CreateUserRequest(
+    val email: String,
+    val password: String,
+    val role: String,
+)
+
+data class ChangeRoleRequest(
+    val role: String,
+)
 
 // ============================================================
 //  Admin: валидаторы
@@ -65,16 +72,17 @@ data class AuditEntryView(
     val createdAt: String,
 ) {
     companion object {
-        fun of(entry: AuditEntry): AuditEntryView = AuditEntryView(
-            id = entry.id,
-            userId = entry.userId,
-            userEmail = entry.userEmail,
-            action = entry.action,
-            targetType = entry.targetType,
-            targetId = entry.targetId,
-            payload = entry.payload,
-            createdAt = DateTimeFormatter.ISO_INSTANT.format(entry.createdAt),
-        )
+        fun of(entry: AuditEntry): AuditEntryView =
+            AuditEntryView(
+                id = entry.id,
+                userId = entry.userId,
+                userEmail = entry.userEmail,
+                action = entry.action,
+                targetType = entry.targetType,
+                targetId = entry.targetId,
+                payload = entry.payload,
+                createdAt = DateTimeFormatter.ISO_INSTANT.format(entry.createdAt),
+            )
     }
 }
 
@@ -112,13 +120,14 @@ data class ValidatorView(
     val rules: Map<String, Any>,
 ) {
     companion object {
-        fun of(v: Validator): ValidatorView = ValidatorView(
-            id = v.id,
-            name = v.name,
-            checkType = v.checkType,
-            targetKind = v.targetKind,
-            targetField = v.targetField,
-            rules = v.rules,
-        )
+        fun of(v: Validator): ValidatorView =
+            ValidatorView(
+                id = v.id,
+                name = v.name,
+                checkType = v.checkType,
+                targetKind = v.targetKind,
+                targetField = v.targetField,
+                rules = v.rules,
+            )
     }
 }

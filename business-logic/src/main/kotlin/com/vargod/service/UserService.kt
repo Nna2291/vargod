@@ -10,9 +10,21 @@ import java.util.UUID
  */
 interface UserService {
     fun getById(id: UUID): User
+
     fun getByEmail(email: String): User?
+
     fun listAll(): List<User>
-    fun create(email: String, plainPassword: String, role: Role): User
-    fun changeRole(id: UUID, newRole: Role): User
+
+    fun create(
+        email: String,
+        plainPassword: String,
+        role: Role,
+    ): User
+
+    fun changeRole(
+        id: UUID,
+        newRole: Role,
+    ): User
+
     fun delete(id: UUID)
 }

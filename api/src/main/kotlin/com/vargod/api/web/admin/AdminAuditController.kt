@@ -22,7 +22,6 @@ import java.util.UUID
 class AdminAuditController(
     private val auditLogService: AuditLogService,
 ) {
-
     @Operation(summary = "Список записей журнала с фильтрами (action, userId, from, to, limit, offset)")
     @GetMapping
     fun list(
@@ -33,18 +32,22 @@ class AdminAuditController(
         @RequestParam(defaultValue = "100") limit: Int,
         @RequestParam(defaultValue = "0") offset: Int,
     ): List<AuditEntryView> {
-        val filter = AuditLogFilter(
-            action = action,
-            userId = userId,
-            from = parseInstant("from", from),
-            to = parseInstant("to", to),
-            limit = limit,
-            offset = offset,
-        )
+        val filter =
+            AuditLogFilter(
+                action = action,
+                userId = userId,
+                from = parseInstant("from", from),
+                to = parseInstant("to", to),
+                limit = limit,
+                offset = offset,
+            )
         return auditLogService.find(filter).map(AuditEntryView::of)
     }
 
-    private fun parseInstant(name: String, raw: String?): Instant? {
+    private fun parseInstant(
+        name: String,
+        raw: String?,
+    ): Instant? {
         if (raw.isNullOrBlank()) return null
         return try {
             Instant.parse(raw)

@@ -12,8 +12,15 @@ import com.vargod.domain.User
  */
 interface AuthService {
     /** Регистрация нового пользователя; роль по умолчанию RESEARCHER. */
-    fun register(email: String, plainPassword: String, role: Role = Role.RESEARCHER): User
+    fun register(
+        email: String,
+        plainPassword: String,
+        role: Role = Role.RESEARCHER,
+    ): User
 
     /** Проверка пароля. Возвращает пользователя при успехе, бросает иначе. */
-    fun authenticate(email: String, plainPassword: String): User
+    fun authenticate(
+        email: String,
+        plainPassword: String,
+    ): User
 }

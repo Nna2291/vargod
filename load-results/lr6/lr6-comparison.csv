@@ -1,0 +1,4 @@
+scenario,requests_per_second,failed_request_rate,p50_ms,p95_ms,p99_ms,dropped_iterations,api_container,api_cpu_min_pct,api_cpu_median_pct,api_cpu_max_pct,api_ram_min_mib,api_ram_median_mib,api_ram_max_mib
+baseline,49.946182887231,0,3.00675,4.862,6.794166,0,vargod-api-1,0.25,20.0,39.23,236.7,263.85,265.0
+tracing,49.93640027831266,0,2.787334,4.463666,6.181042,0,vargod-api-1,4.64,16.42,42.09,236.6,275.95,289.1
+verbose-logging,49.974247946087665,0,2.752875,4.573916,6.208209,0,vargod-api-1,0.24,15.71,36.96,244.0,271.45,284.3

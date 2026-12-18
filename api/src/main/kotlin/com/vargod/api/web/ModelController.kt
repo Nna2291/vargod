@@ -14,13 +14,16 @@ import java.util.UUID
 @RestController
 @RequestMapping("/api/models")
 @Tag(name = "Models", description = "Публичный каталог математических моделей")
-class ModelController(private val modelService: ModelService) {
-
+class ModelController(
+    private val modelService: ModelService,
+) {
     @Operation(summary = "Список всех моделей с описаниями и валидаторами")
     @GetMapping
     fun list(): List<ModelTemplate> = modelService.listAll()
 
     @Operation(summary = "Шаблон модели по ID")
     @GetMapping("/{id}")
-    fun get(@PathVariable id: UUID): ModelTemplate = modelService.getById(id)
+    fun get(
+        @PathVariable id: UUID,
+    ): ModelTemplate = modelService.getById(id)
 }

@@ -18,10 +18,12 @@ class ComparisonServiceImpl(
     /** Источник времени для createdAt (внедряется ради детерминированных тестов). */
     private val clock: Clock = Clock.systemUTC(),
 ) : ComparisonService {
-
     private val log = LoggerFactory.getLogger(ComparisonServiceImpl::class.java)
 
-    override fun create(experimentIds: List<UUID>, userId: UUID): Comparison {
+    override fun create(
+        experimentIds: List<UUID>,
+        userId: UUID,
+    ): Comparison {
         log.info("Создание сравнения из {} экспериментов пользователем {}", experimentIds.size, userId)
         require(experimentIds.size >= 2) { "Comparison requires at least 2 experiments, got ${experimentIds.size}" }
         require(experimentIds.distinct().size == experimentIds.size) { "Duplicate experiment ids in comparison" }
@@ -35,13 +37,14 @@ class ComparisonServiceImpl(
         assertAccess(experiments, userId)
         assertSameModel(experiments)
 
-        val comparison = Comparison(
-            id = UUID.randomUUID(),
-            name = null,
-            userId = userId,
-            experiments = experiments,
-            createdAt = Instant.now(clock),
-        )
+        val comparison =
+            Comparison(
+                id = UUID.randomUUID(),
+                name = null,
+                userId = userId,
+                experiments = experiments,
+                createdAt = Instant.now(clock),
+            )
         val saved = comparisonRepository.save(comparison)
         log.info("Сравнение {} создано", saved.id)
         return saved
@@ -57,11 +60,14 @@ class ComparisonServiceImpl(
         return comparisonRepository.findAllByUserId(userId)
     }
 
-    private fun assertAccess(experiments: List<Experiment>, userId: UUID) {
+    private fun assertAccess(
+        experiments: List<Experiment>,
+        userId: UUID,
+    ) {
         val inaccessible = experiments.firstOrNull { it.userId != userId && !it.isPublic }
         if (inaccessible != null) {
             throw AuthorizationException(
-                "Experiment ${inaccessible.id} is not accessible to user $userId"
+                "Experiment ${inaccessible.id} is not accessible to user $userId",
             )
         }
     }

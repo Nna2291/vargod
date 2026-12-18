@@ -19,13 +19,12 @@ object Tags {
     const val PAIRWISE = "technique-pairwise"
     const val ERROR_GUESSING = "technique-error-guessing"
 
-    // --- Школа юнит-тестирования ---
     /** Классическая (детройтская) школа: реальные объекты, проверка состояния, без mock/stub. */
     const val CLASSICAL = "style-classical"
+
     /** Лондонская (mockist) школа: все зависимости SUT заменены mock-объектами MockK. */
     const val LONDON = "style-london"
 
-    // --- Внешние ресурсы ---
     /** Тесту нужен настоящий PostgreSQL (embedded-процесс). Исключается в режиме -Poffline. */
     const val DB = "db"
 }

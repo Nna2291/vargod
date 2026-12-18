@@ -1,5 +1,6 @@
 package com.vargod.api.web
 
+import com.vargod.api.integration.geolocation.GeolocationProviderException
 import com.vargod.api.web.dto.ApiError
 import com.vargod.domain.AuthorizationException
 import com.vargod.domain.EmailAlreadyTakenException
@@ -28,7 +29,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
  */
 @RestControllerAdvice
 class ApiExceptionHandler {
-
     private val log = LoggerFactory.getLogger(ApiExceptionHandler::class.java)
 
     @ExceptionHandler(NotFoundException::class)
@@ -40,10 +40,12 @@ class ApiExceptionHandler {
     @ExceptionHandler(ValidationException::class)
     fun handleValidation(e: ValidationException): ResponseEntity<ApiError> {
         log.warn("422 VALIDATION_FAILED: {}", e.message)
-        val details = e.results
-            .filter { it.status == ValidationStatus.FAIL }
-            .map { it.message ?: "validator ${it.validatorId}" }
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+        val details =
+            e.results
+                .filter { it.status == ValidationStatus.FAIL }
+                .map { it.message ?: "validator ${it.validatorId}" }
+        return ResponseEntity
+            .status(HttpStatus.UNPROCESSABLE_ENTITY)
             .body(ApiError("VALIDATION_FAILED", e.message ?: "validation failed", details))
     }
 
@@ -95,12 +97,21 @@ class ApiExceptionHandler {
         return response(HttpStatus.INTERNAL_SERVER_ERROR, "PERSISTENCE_ERROR", e.message)
     }
 
+    @ExceptionHandler(GeolocationProviderException::class)
+    fun handleExternalProvider(e: GeolocationProviderException): ResponseEntity<ApiError> {
+        log.warn("502 EXTERNAL_PROVIDER_ERROR: {}", e.message)
+        return response(HttpStatus.BAD_GATEWAY, "EXTERNAL_PROVIDER_ERROR", e.message)
+    }
+
     @ExceptionHandler(Exception::class)
     fun handleGeneric(e: Exception): ResponseEntity<ApiError> {
         log.error("500 INTERNAL_ERROR: {}", e.message, e)
         return response(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", e.message)
     }
 
-    private fun response(status: HttpStatus, code: String, message: String?): ResponseEntity<ApiError> =
-        ResponseEntity.status(status).body(ApiError(code, message ?: code))
+    private fun response(
+        status: HttpStatus,
+        code: String,
+        message: String?,
+    ): ResponseEntity<ApiError> = ResponseEntity.status(status).body(ApiError(code, message ?: code))
 }

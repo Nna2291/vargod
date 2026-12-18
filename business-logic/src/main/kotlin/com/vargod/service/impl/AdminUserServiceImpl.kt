@@ -14,19 +14,26 @@ import java.util.UUID
 class AdminUserServiceImpl(
     private val userService: UserService,
 ) : AdminUserService {
-
     override fun list(): List<User> = userService.listAll()
 
-    override fun create(email: String, plainPassword: String, role: Role): User =
-        userService.create(email, plainPassword, role)
+    override fun create(
+        email: String,
+        plainPassword: String,
+        role: Role,
+    ): User = userService.create(email, plainPassword, role)
 
-    override fun delete(actorId: UUID, targetId: UUID) {
+    override fun delete(
+        actorId: UUID,
+        targetId: UUID,
+    ) {
         if (actorId == targetId) {
             throw AuthorizationException("Admin не может удалить самого себя")
         }
         userService.delete(targetId)
     }
 
-    override fun changeRole(id: UUID, newRole: Role): User =
-        userService.changeRole(id, newRole)
+    override fun changeRole(
+        id: UUID,
+        newRole: Role,
+    ): User = userService.changeRole(id, newRole)
 }

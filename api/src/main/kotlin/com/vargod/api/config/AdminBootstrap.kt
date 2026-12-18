@@ -19,7 +19,6 @@ import org.springframework.context.annotation.Configuration
  */
 @Configuration
 class AdminBootstrap {
-
     private val log = LoggerFactory.getLogger(AdminBootstrap::class.java)
 
     @Bean
@@ -57,7 +56,8 @@ class AdminBootstrap {
                 "AdminBootstrap: не удалось создать ADMIN {}: {}. " +
                     "Проверьте VARGOD_ADMIN_PASSWORD (≥ 8 символов). " +
                     "Стартую без admin'а — создайте его позже через CLI 'register' или /api/auth/register.",
-                email, e.message,
+                email,
+                e.message,
             )
         }
     }

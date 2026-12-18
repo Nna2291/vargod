@@ -18,18 +18,19 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/session")
 class SessionController {
-
     @RequestMapping(
         value = ["/login", "/guest"],
         method = [RequestMethod.POST, RequestMethod.GET],
     )
-    fun gone(): ResponseEntity<ApiError> = ResponseEntity
-        .status(HttpStatus.GONE)
-        .body(
-            ApiError(
-                error = "ENDPOINT_REMOVED",
-                message = "/api/session/* removed in P1. Use POST /api/auth/login " +
-                    "and pass the token as Authorization: Bearer <token>.",
-            ),
-        )
+    fun gone(): ResponseEntity<ApiError> =
+        ResponseEntity
+            .status(HttpStatus.GONE)
+            .body(
+                ApiError(
+                    error = "ENDPOINT_REMOVED",
+                    message =
+                        "/api/session/* removed in P1. Use POST /api/auth/login " +
+                            "and pass the token as Authorization: Bearer <token>.",
+                ),
+            )
 }

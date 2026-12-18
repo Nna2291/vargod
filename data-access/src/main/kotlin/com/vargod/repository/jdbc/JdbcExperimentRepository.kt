@@ -14,21 +14,22 @@ class JdbcExperimentRepository(
     private val dataSource: DataSource,
     private val codec: JsonCodec = JsonCodec(),
 ) : ExperimentRepository {
-
-    override fun findById(id: UUID): Experiment? = try {
-        dataSource.connection.use { conn ->
-            val row = conn.prepareStatement(SQL_FIND_BY_ID).use { ps ->
-                ps.setObject(1, id)
-                ps.executeQuery().use { rs -> if (rs.next()) rs.readExperimentRow(codec) else null }
-            } ?: return@use null
-            row.assemble(
-                parameterSet = loadParameterSet(conn, row.id),
-                result = loadSimulationResult(conn, row.id),
-            )
+    override fun findById(id: UUID): Experiment? =
+        try {
+            dataSource.connection.use { conn ->
+                val row =
+                    conn.prepareStatement(SQL_FIND_BY_ID).use { ps ->
+                        ps.setObject(1, id)
+                        ps.executeQuery().use { rs -> if (rs.next()) rs.readExperimentRow(codec) else null }
+                    } ?: return@use null
+                row.assemble(
+                    parameterSet = loadParameterSet(conn, row.id),
+                    result = loadSimulationResult(conn, row.id),
+                )
+            }
+        } catch (e: SQLException) {
+            throw PersistenceException("Failed to find experiment id=$id: ${e.message}", e)
         }
-    } catch (e: SQLException) {
-        throw PersistenceException("Failed to find experiment id=$id: ${e.message}", e)
-    }
 
     override fun findAllByUserId(userId: UUID): List<Experiment> =
         findAllBy("WHERE user_id = ?", arrayOf(userId), "Failed to list experiments for user $userId")
@@ -36,21 +37,25 @@ class JdbcExperimentRepository(
     override fun findAllPublic(): List<Experiment> =
         findAllBy("WHERE is_public = TRUE", emptyArray(), "Failed to list public experiments")
 
-    override fun findAllPaginated(limit: Int, offset: Int): List<Experiment> {
+    override fun findAllPaginated(
+        limit: Int,
+        offset: Int,
+    ): List<Experiment> {
         require(limit in 1..1000) { "limit must be in 1..1000, got $limit" }
         require(offset >= 0) { "offset must be >= 0, got $offset" }
         return try {
             dataSource.connection.use { conn ->
                 val rows = mutableListOf<ExperimentRow>()
-                conn.prepareStatement(
-                    "$SQL_SELECT_EXPERIMENT_BASE ORDER BY created_at DESC LIMIT ? OFFSET ?"
-                ).use { ps ->
-                    ps.setInt(1, limit)
-                    ps.setInt(2, offset)
-                    ps.executeQuery().use { rs ->
-                        while (rs.next()) rows += rs.readExperimentRow(codec)
+                conn
+                    .prepareStatement(
+                        "$SQL_SELECT_EXPERIMENT_BASE ORDER BY created_at DESC LIMIT ? OFFSET ?",
+                    ).use { ps ->
+                        ps.setInt(1, limit)
+                        ps.setInt(2, offset)
+                        ps.executeQuery().use { rs ->
+                            while (rs.next()) rows += rs.readExperimentRow(codec)
+                        }
                     }
-                }
                 if (rows.isEmpty()) return@use emptyList()
                 val ids = rows.map { it.id }
                 val parameterSets = loadParameterSets(conn, ids)
@@ -85,7 +90,8 @@ class JdbcExperimentRepository(
                 } catch (e: SQLException) {
                     conn.rollback()
                     throw PersistenceException(
-                        "Failed to save experiment id=${experiment.id}: ${e.message}", e
+                        "Failed to save experiment id=${experiment.id}: ${e.message}",
+                        e,
                     )
                 } finally {
                     conn.autoCommit = true
@@ -128,26 +134,30 @@ class JdbcExperimentRepository(
         whereClause: String,
         params: Array<out Any>,
         failureMessage: String,
-    ): List<Experiment> = try {
-        dataSource.connection.use { conn ->
-            val rows = mutableListOf<ExperimentRow>()
-            conn.prepareStatement("$SQL_SELECT_EXPERIMENT_BASE $whereClause ORDER BY created_at").use { ps ->
-                params.forEachIndexed { i, p -> ps.setObject(i + 1, p) }
-                ps.executeQuery().use { rs ->
-                    while (rs.next()) rows += rs.readExperimentRow(codec)
+    ): List<Experiment> =
+        try {
+            dataSource.connection.use { conn ->
+                val rows = mutableListOf<ExperimentRow>()
+                conn.prepareStatement("$SQL_SELECT_EXPERIMENT_BASE $whereClause ORDER BY created_at").use { ps ->
+                    params.forEachIndexed { i, p -> ps.setObject(i + 1, p) }
+                    ps.executeQuery().use { rs ->
+                        while (rs.next()) rows += rs.readExperimentRow(codec)
+                    }
                 }
+                if (rows.isEmpty()) return@use emptyList()
+                val ids = rows.map { it.id }
+                val parameterSets = loadParameterSets(conn, ids)
+                val results = loadSimulationResults(conn, ids)
+                rows.map { it.assemble(parameterSets[it.id], results[it.id]) }
             }
-            if (rows.isEmpty()) return@use emptyList()
-            val ids = rows.map { it.id }
-            val parameterSets = loadParameterSets(conn, ids)
-            val results = loadSimulationResults(conn, ids)
-            rows.map { it.assemble(parameterSets[it.id], results[it.id]) }
+        } catch (e: SQLException) {
+            throw PersistenceException("$failureMessage: ${e.message}", e)
         }
-    } catch (e: SQLException) {
-        throw PersistenceException("$failureMessage: ${e.message}", e)
-    }
 
-    private fun loadParameterSet(conn: Connection, experimentId: UUID): ParameterSet? {
+    private fun loadParameterSet(
+        conn: Connection,
+        experimentId: UUID,
+    ): ParameterSet? {
         conn.prepareStatement(SQL_FIND_PARAMETER_SET_BY_EXPERIMENT).use { ps ->
             ps.setObject(1, experimentId)
             ps.executeQuery().use { rs ->
@@ -156,7 +166,10 @@ class JdbcExperimentRepository(
         }
     }
 
-    private fun loadSimulationResult(conn: Connection, experimentId: UUID): SimulationResult? {
+    private fun loadSimulationResult(
+        conn: Connection,
+        experimentId: UUID,
+    ): SimulationResult? {
         conn.prepareStatement(SQL_FIND_RESULT_BY_EXPERIMENT).use { ps ->
             ps.setObject(1, experimentId)
             ps.executeQuery().use { rs ->
@@ -165,10 +178,14 @@ class JdbcExperimentRepository(
         }
     }
 
-    private fun loadParameterSets(conn: Connection, experimentIds: List<UUID>): Map<UUID, ParameterSet> {
+    private fun loadParameterSets(
+        conn: Connection,
+        experimentIds: List<UUID>,
+    ): Map<UUID, ParameterSet> {
         val placeholders = experimentIds.joinToString(",") { "?" }
-        val sql = "SELECT id, \"values\", t_start, t_end, step, experiment_id FROM parameter_sets " +
-            "WHERE experiment_id IN ($placeholders)"
+        val sql =
+            "SELECT id, \"values\", t_start, t_end, step, experiment_id FROM parameter_sets " +
+                "WHERE experiment_id IN ($placeholders)"
         val out = mutableMapOf<UUID, ParameterSet>()
         conn.prepareStatement(sql).use { ps ->
             experimentIds.forEachIndexed { i, uuid -> ps.setObject(i + 1, uuid) }
@@ -182,10 +199,14 @@ class JdbcExperimentRepository(
         return out
     }
 
-    private fun loadSimulationResults(conn: Connection, experimentIds: List<UUID>): Map<UUID, SimulationResult> {
+    private fun loadSimulationResults(
+        conn: Connection,
+        experimentIds: List<UUID>,
+    ): Map<UUID, SimulationResult> {
         val placeholders = experimentIds.joinToString(",") { "?" }
-        val sql = "SELECT id, data, created_at, experiment_id FROM simulation_results " +
-            "WHERE experiment_id IN ($placeholders)"
+        val sql =
+            "SELECT id, data, created_at, experiment_id FROM simulation_results " +
+                "WHERE experiment_id IN ($placeholders)"
         val out = mutableMapOf<UUID, SimulationResult>()
         conn.prepareStatement(sql).use { ps ->
             experimentIds.forEachIndexed { i, uuid -> ps.setObject(i + 1, uuid) }
@@ -199,11 +220,15 @@ class JdbcExperimentRepository(
         return out
     }
 
-    private fun upsertExperiment(conn: Connection, e: Experiment) {
-        val exists = conn.prepareStatement("SELECT 1 FROM experiments WHERE id = ?").use { ps ->
-            ps.setObject(1, e.id)
-            ps.executeQuery().use { it.next() }
-        }
+    private fun upsertExperiment(
+        conn: Connection,
+        e: Experiment,
+    ) {
+        val exists =
+            conn.prepareStatement("SELECT 1 FROM experiments WHERE id = ?").use { ps ->
+                ps.setObject(1, e.id)
+                ps.executeQuery().use { it.next() }
+            }
         if (exists) {
             // На update НЕ переписываем validator_snapshot — он зафиксирован
             // при создании эксперимента и должен пережить любые runSimulation/publish.
@@ -221,7 +246,7 @@ class JdbcExperimentRepository(
                 ps.setString(2, e.name)
                 ps.setString(3, e.status.name)
                 ps.setBoolean(4, e.isPublic)
-                ps.setObject(5, OffsetDateTimeUtc(e.createdAt))
+                ps.setObject(5, offsetDateTimeUtc(e.createdAt))
                 ps.setObject(6, e.userId)
                 ps.setObject(7, e.modelTemplateId)
                 ps.setString(8, codec.encodeValidators(e.validatorSnapshot))
@@ -230,7 +255,11 @@ class JdbcExperimentRepository(
         }
     }
 
-    private fun replaceParameterSet(conn: Connection, experimentId: UUID, ps: ParameterSet?) {
+    private fun replaceParameterSet(
+        conn: Connection,
+        experimentId: UUID,
+        ps: ParameterSet?,
+    ) {
         conn.prepareStatement("DELETE FROM parameter_sets WHERE experiment_id = ?").use { stmt ->
             stmt.setObject(1, experimentId)
             stmt.executeUpdate()
@@ -247,7 +276,11 @@ class JdbcExperimentRepository(
         }
     }
 
-    private fun replaceSimulationResult(conn: Connection, experimentId: UUID, sr: SimulationResult?) {
+    private fun replaceSimulationResult(
+        conn: Connection,
+        experimentId: UUID,
+        sr: SimulationResult?,
+    ) {
         conn.prepareStatement("DELETE FROM simulation_results WHERE experiment_id = ?").use { stmt ->
             stmt.setObject(1, experimentId)
             stmt.executeUpdate()
@@ -256,7 +289,7 @@ class JdbcExperimentRepository(
         conn.prepareStatement(SQL_INSERT_SIMULATION_RESULT).use { stmt ->
             stmt.setObject(1, sr.id)
             stmt.setString(2, codec.encodeSimulationData(sr.timePoints, sr.variables))
-            stmt.setObject(3, OffsetDateTimeUtc(sr.createdAt))
+            stmt.setObject(3, offsetDateTimeUtc(sr.createdAt))
             stmt.setObject(4, experimentId)
             stmt.executeUpdate()
         }
@@ -271,7 +304,8 @@ class JdbcExperimentRepository(
         private const val SQL_FIND_RESULT_BY_EXPERIMENT =
             "SELECT id, data, created_at, experiment_id FROM simulation_results WHERE experiment_id = ?"
         private const val SQL_INSERT_EXPERIMENT =
-            "INSERT INTO experiments (id, name, status, is_public, created_at, user_id, model_template_id, validator_snapshot) " +
+            "INSERT INTO experiments (id, name, status, is_public, created_at, user_id, " +
+                "model_template_id, validator_snapshot) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
         private const val SQL_UPDATE_EXPERIMENT =
             "UPDATE experiments SET name = ?, status = ?, is_public = ?, model_template_id = ? WHERE id = ?"

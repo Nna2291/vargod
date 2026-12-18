@@ -9,8 +9,11 @@ import javax.sql.DataSource
  * JDBC driver requires changes only here.
  */
 object DataSourceFactory {
-
-    fun postgres(jdbcUrl: String, user: String, password: String): DataSource =
+    fun postgres(
+        jdbcUrl: String,
+        user: String,
+        password: String,
+    ): DataSource =
         PGSimpleDataSource().apply {
             setURL(jdbcUrl)
             this.user = user

@@ -8,10 +8,16 @@ import com.vargod.engine.OdeModel
  */
 class SeirdModel : OdeModel {
     override fun code(): String = CODE
+
     override fun variables(): List<String> = listOf("S", "E", "I", "R", "D")
+
     override fun parameters(): List<String> = listOf("beta", "sigma", "gamma", "mu", "N")
 
-    override fun derivatives(state: DoubleArray, params: Map<String, Double>, t: Double): DoubleArray {
+    override fun derivatives(
+        state: DoubleArray,
+        params: Map<String, Double>,
+        t: Double,
+    ): DoubleArray {
         require(state.size == 5) { "SEIRD expects 5 state variables [S, E, I, R, D], got ${state.size}" }
         val s = state[0]
         val e = state[1]
@@ -31,8 +37,10 @@ class SeirdModel : OdeModel {
         return doubleArrayOf(dS, dE, dI, dR, dD)
     }
 
-    private fun requireParam(params: Map<String, Double>, name: String): Double =
-        params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for SEIRD")
+    private fun requireParam(
+        params: Map<String, Double>,
+        name: String,
+    ): Double = params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for SEIRD")
 
     companion object {
         const val CODE = "SEIRD"

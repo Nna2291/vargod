@@ -15,6 +15,9 @@ dependencies {
     implementation(project(":business-logic"))
 
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("io.micrometer:micrometer-tracing-bridge-otel")
+    implementation("io.opentelemetry:opentelemetry-exporter-otlp")
     // JWT-аутентификация: используем стандартный Spring Security + ресурс-сервер
     // на Nimbus (HS256). Никаких самописных OncePerRequestFilter.
     implementation("org.springframework.boot:spring-boot-starter-security")
@@ -29,6 +32,16 @@ dependencies {
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
+    testImplementation("io.cucumber:cucumber-java:7.20.1")
+    testImplementation("io.cucumber:cucumber-junit-platform-engine:7.20.1")
+    testImplementation("org.junit.platform:junit-platform-suite:1.10.5")
+}
+
+tasks.test {
+    systemProperty(
+        "cucumber.filter.tags",
+        System.getenv("CUCUMBER_TAGS") ?: "not @e2e and not @pending-product-capabilities",
+    )
 }
 
 springBoot {

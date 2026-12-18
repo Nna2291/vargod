@@ -31,7 +31,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource
  */
 @Configuration
 class SecurityConfig {
-
     @Bean
     fun jwtDecoder(config: AppConfig): JwtDecoder =
         NimbusJwtDecoder.withSecretKey(JwtService.secretKey(config.jwtSecret)).build()
@@ -44,7 +43,10 @@ class SecurityConfig {
             // это скалярная String, а не массив — пишем конвертер вручную.
             setJwtGrantedAuthoritiesConverter { jwt ->
                 listOfNotNull(jwt.getClaimAsString("role"))
-                    .map { org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_$it") }
+                    .map {
+                        org.springframework.security.core.authority
+                            .SimpleGrantedAuthority("ROLE_$it")
+                    }
             }
             setPrincipalClaimName("sub")
         }
@@ -63,21 +65,27 @@ class SecurityConfig {
             .authorizeHttpRequests { auth ->
                 auth
                     // Эндпоинты аутентификации — открыты.
-                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/auth/**")
+                    .permitAll()
                     // Каталог моделей доступен гостю (без токена).
-                    .requestMatchers(HttpMethod.GET, "/api/models", "/api/models/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/models", "/api/models/**")
+                    .permitAll()
                     // Публичные эксперименты тоже видны гостю.
-                    .requestMatchers(HttpMethod.GET, "/api/experiments", "/api/experiments/*").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/experiments", "/api/experiments/*")
+                    .permitAll()
                     // Swagger UI и OpenAPI JSON — будут включены в P7.
-                    .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                    .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
+                    .permitAll()
                     // Админ-эндпоинты — только ADMIN. Содержательно появятся в P3a.
-                    .requestMatchers("/api/admin/**").hasRole(Role.ADMIN.name)
+                    .requestMatchers("/api/admin/**")
+                    .hasRole(Role.ADMIN.name)
                     // Health/info actuator, если когда-нибудь подключим.
-                    .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                    .requestMatchers("/actuator/health", "/actuator/info")
+                    .permitAll()
                     // Всё остальное требует аутентификации.
-                    .anyRequest().authenticated()
-            }
-            .oauth2ResourceServer { rs ->
+                    .anyRequest()
+                    .authenticated()
+            }.oauth2ResourceServer { rs ->
                 rs.jwt { jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter) }
                 rs.authenticationEntryPoint(jsonAuthEntryPoint(objectMapper))
                 rs.accessDeniedHandler(jsonAccessDeniedHandler(objectMapper))
@@ -90,14 +98,15 @@ class SecurityConfig {
 
     @Bean
     fun corsConfigurationSource(config: AppConfig): CorsConfigurationSource {
-        val cors = CorsConfiguration().apply {
-            allowedOrigins = config.corsAllowedOrigins
-            allowedMethods = listOf("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
-            allowedHeaders = listOf("*")
-            // Bearer-токен в Authorization-заголовке, cookie не используем.
-            allowCredentials = false
-            maxAge = 3600
-        }
+        val cors =
+            CorsConfiguration().apply {
+                allowedOrigins = config.corsAllowedOrigins
+                allowedMethods = listOf("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
+                allowedHeaders = listOf("*")
+                // Bearer-токен в Authorization-заголовке, cookie не используем.
+                allowCredentials = false
+                maxAge = 3600
+            }
         return UrlBasedCorsConfigurationSource().apply {
             registerCorsConfiguration("/api/**", cors)
         }

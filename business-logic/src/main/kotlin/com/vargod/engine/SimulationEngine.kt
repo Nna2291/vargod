@@ -5,5 +5,8 @@ import com.vargod.domain.ParameterSet
 import com.vargod.domain.SimulationResult
 
 interface SimulationEngine {
-    fun solve(model: ModelTemplate, params: ParameterSet): SimulationResult
+    fun solve(
+        model: ModelTemplate,
+        params: ParameterSet,
+    ): SimulationResult
 }

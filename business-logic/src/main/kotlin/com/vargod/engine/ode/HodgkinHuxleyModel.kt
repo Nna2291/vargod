@@ -24,12 +24,26 @@ import kotlin.math.exp
  */
 class HodgkinHuxleyModel : OdeModel {
     override fun code(): String = CODE
-    override fun variables(): List<String> = listOf("V", "n", "m", "h")
-    override fun parameters(): List<String> = listOf(
-        "gNa", "gK", "gL", "ENa", "EK", "EL", "Cm", "Iext"
-    )
 
-    override fun derivatives(state: DoubleArray, params: Map<String, Double>, t: Double): DoubleArray {
+    override fun variables(): List<String> = listOf("V", "n", "m", "h")
+
+    override fun parameters(): List<String> =
+        listOf(
+            "gNa",
+            "gK",
+            "gL",
+            "ENa",
+            "EK",
+            "EL",
+            "Cm",
+            "Iext",
+        )
+
+    override fun derivatives(
+        state: DoubleArray,
+        params: Map<String, Double>,
+        t: Double,
+    ): DoubleArray {
         require(state.size == 4) { "Hodgkin-Huxley expects 4 state variables [V, n, m, h], got ${state.size}" }
         val v = state[0]
         val n = state[1]
@@ -87,8 +101,10 @@ class HodgkinHuxleyModel : OdeModel {
 
     private fun betaH(v: Double): Double = 1.0 / (1.0 + exp(-(v + 35.0) / 10.0))
 
-    private fun requireParam(params: Map<String, Double>, name: String): Double =
-        params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for Hodgkin-Huxley")
+    private fun requireParam(
+        params: Map<String, Double>,
+        name: String,
+    ): Double = params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for Hodgkin-Huxley")
 
     companion object {
         const val CODE = "HODGKIN_HUXLEY"

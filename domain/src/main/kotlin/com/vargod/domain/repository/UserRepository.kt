@@ -12,10 +12,19 @@ import java.util.UUID
  */
 interface UserRepository {
     fun findById(id: UUID): User?
+
     fun findByEmail(email: String): User?
+
     fun findAll(): List<User>
+
     fun existsAdmin(): Boolean
+
     fun save(user: User): User
-    fun updateRole(id: UUID, role: Role): User
+
+    fun updateRole(
+        id: UUID,
+        role: Role,
+    ): User
+
     fun deleteById(id: UUID)
 }

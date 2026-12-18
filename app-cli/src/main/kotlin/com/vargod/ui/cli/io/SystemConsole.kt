@@ -8,7 +8,6 @@ class SystemConsole(
     private val out: java.io.PrintStream = System.out,
     private val err: java.io.PrintStream = System.err,
 ) : Console {
-
     override fun readLine(prompt: String): String? {
         out.print(prompt)
         out.flush()

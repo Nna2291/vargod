@@ -3,8 +3,9 @@ package com.vargod.engine.ode
 import com.vargod.engine.ModelRegistry
 import com.vargod.engine.OdeModel
 
-class MapModelRegistry(models: List<OdeModel>) : ModelRegistry {
-
+class MapModelRegistry(
+    models: List<OdeModel>,
+) : ModelRegistry {
     private val byCode: Map<String, OdeModel>
 
     init {

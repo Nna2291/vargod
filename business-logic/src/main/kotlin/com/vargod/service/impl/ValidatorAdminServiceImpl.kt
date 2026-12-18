@@ -32,14 +32,15 @@ class ValidatorAdminServiceImpl(
     private val validatorRepository: ValidatorRepository,
     private val constraintRuleRegistry: ConstraintRuleRegistry,
 ) : ValidatorAdminService {
+    override fun list(modelTemplateId: UUID?): List<Validator> = validatorRepository.findAll(modelTemplateId)
 
-    override fun list(modelTemplateId: UUID?): List<Validator> =
-        validatorRepository.findAll(modelTemplateId)
+    override fun get(id: UUID): Validator = validatorRepository.findById(id) ?: throw NotFoundException("Validator", id)
 
-    override fun get(id: UUID): Validator =
-        validatorRepository.findById(id) ?: throw NotFoundException("Validator", id)
-
-    override fun create(validator: Validator, modelTemplateId: UUID, createdBy: UUID?): Validator {
+    override fun create(
+        validator: Validator,
+        modelTemplateId: UUID,
+        createdBy: UUID?,
+    ): Validator {
         validateRules(validator)
         return validatorRepository.save(validator, modelTemplateId, createdBy)
     }
@@ -57,32 +58,42 @@ class ValidatorAdminServiceImpl(
     }
 
     override fun listAvailableTypes(): List<ValidatorTypeInfo> =
-        constraintRuleRegistry.listAll().map { (type, rule) ->
-            ValidatorTypeInfo(type = type, paramsSchema = rule.paramsSchema())
-        }.sortedBy { it.type }
+        constraintRuleRegistry
+            .listAll()
+            .map { (type, rule) ->
+                ValidatorTypeInfo(type = type, paramsSchema = rule.paramsSchema())
+            }.sortedBy { it.type }
 
     private fun validateRules(validator: Validator) {
         // Для CONSTRAINT тип берём из rules["type"] (так же, как делает
         // RuleValidationEngine при запуске); для RANGE — фиксированный тип.
-        val ruleType: String = when (validator.checkType) {
-            ValidatorType.RANGE -> RangeRule.TYPE
-            ValidatorType.CONSTRAINT -> validator.rules["type"] as? String
-                ?: throw ValidationException(
-                    listOf(fail(validator.id, "CONSTRAINT validator '${validator.name}' missing 'type' in rules"))
+        val ruleType: String =
+            when (validator.checkType) {
+                ValidatorType.RANGE -> RangeRule.TYPE
+                ValidatorType.CONSTRAINT ->
+                    validator.rules["type"] as? String
+                        ?: throw ValidationException(
+                            listOf(
+                                fail(validator.id, "CONSTRAINT validator '${validator.name}' missing 'type' in rules"),
+                            ),
+                        )
+            }
+        val rule =
+            try {
+                constraintRuleRegistry.getByType(ruleType)
+            } catch (e: IllegalArgumentException) {
+                throw ValidationException(
+                    listOf(fail(validator.id, e.message ?: "Unknown rule type '$ruleType'")),
                 )
-        }
-        val rule = try {
-            constraintRuleRegistry.getByType(ruleType)
-        } catch (e: IllegalArgumentException) {
-            throw ValidationException(
-                listOf(fail(validator.id, e.message ?: "Unknown rule type '$ruleType'"))
-            )
-        }
+            }
         val errors = rule.validateParams(validator.rules)
         if (errors.isNotEmpty()) {
             throw ValidationException(errors.map { fail(validator.id, it) })
         }
     }
 
-    private fun fail(id: UUID, msg: String) = ValidationResult(ValidationStatus.FAIL, msg, id)
+    private fun fail(
+        id: UUID,
+        msg: String,
+    ) = ValidationResult(ValidationStatus.FAIL, msg, id)
 }

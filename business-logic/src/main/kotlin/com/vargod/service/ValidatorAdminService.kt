@@ -11,9 +11,17 @@ import java.util.UUID
  */
 interface ValidatorAdminService {
     fun list(modelTemplateId: UUID? = null): List<Validator>
+
     fun get(id: UUID): Validator
-    fun create(validator: Validator, modelTemplateId: UUID, createdBy: UUID?): Validator
+
+    fun create(
+        validator: Validator,
+        modelTemplateId: UUID,
+        createdBy: UUID?,
+    ): Validator
+
     fun update(validator: Validator): Validator
+
     fun delete(id: UUID)
 
     /**

@@ -11,7 +11,20 @@ import java.util.UUID
  */
 interface AdminUserService {
     fun list(): List<User>
-    fun create(email: String, plainPassword: String, role: Role): User
-    fun delete(actorId: UUID, targetId: UUID)
-    fun changeRole(id: UUID, newRole: Role): User
+
+    fun create(
+        email: String,
+        plainPassword: String,
+        role: Role,
+    ): User
+
+    fun delete(
+        actorId: UUID,
+        targetId: UUID,
+    )
+
+    fun changeRole(
+        id: UUID,
+        newRole: Role,
+    ): User
 }

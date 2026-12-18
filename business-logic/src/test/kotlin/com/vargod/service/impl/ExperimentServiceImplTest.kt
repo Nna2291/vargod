@@ -51,10 +51,12 @@ import java.util.UUID
 @DisplayName("ExperimentServiceImpl — London style (MockK)")
 @ExtendWith(MockKExtension::class)
 class ExperimentServiceImplTest {
-
     @MockK private lateinit var experimentRepository: ExperimentRepository
+
     @MockK private lateinit var modelRepository: ModelTemplateRepository
+
     @MockK private lateinit var simulationEngine: SimulationEngine
+
     @MockK private lateinit var validationEngine: ValidationEngine
 
     private lateinit var sut: ExperimentServiceImpl
@@ -64,9 +66,14 @@ class ExperimentServiceImplTest {
 
     @BeforeEach
     fun setUp() {
-        sut = ExperimentServiceImpl(
-            experimentRepository, modelRepository, simulationEngine, validationEngine, TestTime.FIXED_CLOCK,
-        )
+        sut =
+            ExperimentServiceImpl(
+                experimentRepository,
+                modelRepository,
+                simulationEngine,
+                validationEngine,
+                TestTime.FIXED_CLOCK,
+            )
     }
 
     private fun stubSaveReturnsArgument() {

@@ -1,0 +1,31 @@
+LR2 PostgreSQL failure injection
+Killed active backend PID: 53
+Docker exec status for pg_ctl during postmaster shutdown: 137
+Client psql exit status after database shutdown: 2
+
+--- pg_ctl request ---
+waiting for server to shut down....
+--- Client/test-side failure ---
+WARNING:  terminating connection due to immediate shutdown command
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+connection to server was lost
+
+--- PostgreSQL server log ---
+test-db-1  | 
+test-db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+test-db-1  | 
+test-db-1  | 2026-11-27 08:45:58.719 UTC [1] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+test-db-1  | 2026-11-27 08:45:58.720 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+test-db-1  | 2026-11-27 08:45:58.720 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+test-db-1  | 2026-11-27 08:45:58.721 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+test-db-1  | 2026-11-27 08:45:58.724 UTC [29] LOG:  database system was interrupted; last known up at 2026-11-26 22:06:38 UTC
+test-db-1  | 2026-11-27 08:45:58.819 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+test-db-1  | 2026-11-27 08:45:58.822 UTC [29] LOG:  invalid record length at 0/1949D50: expected at least 24, got 0
+test-db-1  | 2026-11-27 08:45:58.822 UTC [29] LOG:  redo is not required
+test-db-1  | 2026-11-27 08:45:58.826 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+test-db-1  | 2026-11-27 08:45:58.832 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.008 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1949D50, redo lsn=0/1949D50
+test-db-1  | 2026-11-27 08:45:58.836 UTC [1] LOG:  database system is ready to accept connections
+test-db-1  | 2026-11-27 08:46:01.434 UTC [1] LOG:  received immediate shutdown request
+test-db-1  | 2026-11-27 08:46:01.437 UTC [1] LOG:  database system is shut down

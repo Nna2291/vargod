@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicInteger
  * их выполняло (1 по умолчанию, N при -Pthreads=N).
  */
 class ProcessReportingListener : TestExecutionListener {
-
     private val classes = AtomicInteger()
     private val tests = AtomicInteger()
     private val threads = ConcurrentHashMap.newKeySet<String>()
@@ -29,7 +28,10 @@ class ProcessReportingListener : TestExecutionListener {
         if (testIdentifier.isTest) threads += Thread.currentThread().name
     }
 
-    override fun executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult) {
+    override fun executionFinished(
+        testIdentifier: TestIdentifier,
+        testExecutionResult: TestExecutionResult,
+    ) {
         if (testIdentifier.isTest) {
             tests.incrementAndGet()
         } else if (testIdentifier.source.map { it is ClassSource }.orElse(false)) {
@@ -40,7 +42,8 @@ class ProcessReportingListener : TestExecutionListener {
     override fun testPlanExecutionFinished(testPlan: TestPlan) {
         val dir = System.getProperty("vargod.test.pidDir") ?: return
         val pid = ProcessHandle.current().pid()
-        File(dir).apply { mkdirs() }
+        File(dir)
+            .apply { mkdirs() }
             .resolve("$pid.pid")
             .appendText("test classes=${classes.get()}, tests=${tests.get()}, threads=${threads.size}\n")
     }

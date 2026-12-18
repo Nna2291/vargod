@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ExperimentServiceImpl — London style (MockK)" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-27T08:59:13" hostname="8caa98565aa5" time="2.732">
+  <properties/>
+  <testcase name="listByUser - delegates to repository with the same user id()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="1.627"/>
+  <testcase name="unpublish - non-owner gets AuthorizationException()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.195"/>
+  <testcase name="runSimulation - engine failure moves experiment to FAILED and rethrows()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.197"/>
+  <testcase name="getById - returns experiment found by repository()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.005"/>
+  <testcase name="getById - missing experiment throws NotFoundException()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.006"/>
+  <testcase name="listPublic - delegates to repository()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.005"/>
+  <testcase name="unpublish - owner makes public experiment private()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.011"/>
+  <testcase name="publish - owner makes private experiment public()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.008"/>
+  <testcase name="create - failed validation throws ValidationException and nothing is saved()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.04"/>
+  <testcase name="listByUser - repository failure is propagated unchanged()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.007"/>
+  <testcase name="publish - non-owner gets AuthorizationException()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.007"/>
+  <testcase name="create - valid request is validated and saved as PENDING()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.027"/>
+  <testcase name="listPublic - no public experiments gives empty list()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.007"/>
+  <testcase name="runSimulation - COMPLETED experiment cannot be started again()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.008"/>
+  <testcase name="runSimulation - PENDING goes to RUNNING then COMPLETED with result()" classname="com.vargod.service.impl.ExperimentServiceImplTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

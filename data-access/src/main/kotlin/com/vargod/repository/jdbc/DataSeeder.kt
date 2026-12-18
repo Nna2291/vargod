@@ -38,15 +38,16 @@ class DataSeeder(
             dataSource.connection.use { conn ->
                 conn.autoCommit = false
                 try {
-                    val seeders: List<Pair<String, (Connection) -> Unit>> = listOf(
-                        "SIR" to ::seedSir,
-                        "LOTKA_VOLTERRA" to ::seedLotkaVolterra,
-                        "LOGISTIC" to ::seedLogistic,
-                        "SEIRD" to ::seedSeird,
-                        "FITZHUGH_NAGUMO" to ::seedFitzHughNagumo,
-                        "HODGKIN_HUXLEY" to ::seedHodgkinHuxley,
-                        "ROSENZWEIG_MACARTHUR" to ::seedRosenzweigMacArthur,
-                    )
+                    val seeders: List<Pair<String, (Connection) -> Unit>> =
+                        listOf(
+                            "SIR" to ::seedSir,
+                            "LOTKA_VOLTERRA" to ::seedLotkaVolterra,
+                            "LOGISTIC" to ::seedLogistic,
+                            "SEIRD" to ::seedSeird,
+                            "FITZHUGH_NAGUMO" to ::seedFitzHughNagumo,
+                            "HODGKIN_HUXLEY" to ::seedHodgkinHuxley,
+                            "ROSENZWEIG_MACARTHUR" to ::seedRosenzweigMacArthur,
+                        )
                     val added = mutableListOf<String>()
                     for ((code, seed) in seeders) {
                         if (existsByCode(conn, code)) continue
@@ -73,7 +74,10 @@ class DataSeeder(
         }
     }
 
-    private fun existsByCode(conn: Connection, code: String): Boolean =
+    private fun existsByCode(
+        conn: Connection,
+        code: String,
+    ): Boolean =
         conn.prepareStatement("SELECT 1 FROM model_templates WHERE code = ?").use { ps ->
             ps.setString(1, code)
             ps.executeQuery().use { it.next() }
@@ -82,9 +86,13 @@ class DataSeeder(
     private fun seedSir(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "SIR",
+            conn,
+            id,
+            "SIR",
             name = "SIR — модель эпидемии",
-            description = "S/I/R: восприимчивые, заражённые, выздоровевшие; контактный коэффициент β и скорость выздоровления γ.",
+            description =
+                "S/I/R: восприимчивые, заражённые, выздоровевшие; " +
+                    "контактный коэффициент β и скорость выздоровления γ.",
         )
         insertRange(conn, id, "beta", min = 0.0, max = 10.0)
         insertRange(conn, id, "gamma", min = 0.0, max = 10.0)
@@ -93,7 +101,9 @@ class DataSeeder(
         insertRange(conn, id, "I", min = 0.0)
         insertRange(conn, id, "R", min = 0.0)
         insertConstraint(
-            conn, id, "S+I+R=N",
+            conn,
+            id,
+            "S+I+R=N",
             mapOf(
                 "type" to "SUM_EQUALS_FIELD",
                 "fields" to listOf("S", "I", "R"),
@@ -106,7 +116,9 @@ class DataSeeder(
     private fun seedLotkaVolterra(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "LOTKA_VOLTERRA",
+            conn,
+            id,
+            "LOTKA_VOLTERRA",
             name = "Lotka-Volterra — хищник-жертва",
             description = "Динамика популяций жертв (x) и хищников (y) с коэффициентами α/β/γ/δ.",
         )
@@ -118,7 +130,9 @@ class DataSeeder(
     private fun seedLogistic(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "LOGISTIC",
+            conn,
+            id,
+            "LOGISTIC",
             name = "Логистический рост",
             description = "Популяция P с коэффициентом роста r и ёмкостью K.",
         )
@@ -130,10 +144,13 @@ class DataSeeder(
     private fun seedSeird(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "SEIRD",
+            conn,
+            id,
+            "SEIRD",
             name = "SEIRD — эпидемия с инкубацией и смертностью",
-            description = "Расширение SIR: добавлены экспонированные (E) и умершие (D). " +
-                "Параметры: β (контакт), σ (инкубация), γ (выздоровление), μ (смертность), N (популяция).",
+            description =
+                "Расширение SIR: добавлены экспонированные (E) и умершие (D). " +
+                    "Параметры: β (контакт), σ (инкубация), γ (выздоровление), μ (смертность), N (популяция).",
         )
         listOf("beta", "sigma", "gamma", "mu").forEach {
             insertRange(conn, id, it, min = 0.0)
@@ -143,7 +160,9 @@ class DataSeeder(
             insertRange(conn, id, it, min = 0.0)
         }
         insertConstraint(
-            conn, id, "S+E+I+R+D=N",
+            conn,
+            id,
+            "S+E+I+R+D=N",
             mapOf(
                 "type" to "SUM_EQUALS_FIELD",
                 "fields" to listOf("S", "E", "I", "R", "D"),
@@ -156,10 +175,13 @@ class DataSeeder(
     private fun seedFitzHughNagumo(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "FITZHUGH_NAGUMO",
+            conn,
+            id,
+            "FITZHUGH_NAGUMO",
             name = "FitzHugh-Nagumo — упрощённая возбудимая мембрана",
-            description = "Двумерная редукция Hodgkin-Huxley: V (потенциал) и w (восстановление). " +
-                "Параметры: a, b, tau, Iext.",
+            description =
+                "Двумерная редукция Hodgkin-Huxley: V (потенциал) и w (восстановление). " +
+                    "Параметры: a, b, tau, Iext.",
         )
         insertRange(conn, id, "tau", min = 0.0, minExclusive = true)
     }
@@ -167,10 +189,13 @@ class DataSeeder(
     private fun seedHodgkinHuxley(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "HODGKIN_HUXLEY",
+            conn,
+            id,
+            "HODGKIN_HUXLEY",
             name = "Hodgkin-Huxley — потенциал действия аксона",
-            description = "Каноническая модель ионных каналов Na+/K+ с воротными переменными n/m/h. " +
-                "Жёсткая система — подсказки решателя: maxStep=0.01, relTol=1e-6, absTol=1e-9.",
+            description =
+                "Каноническая модель ионных каналов Na+/K+ с воротными переменными n/m/h. " +
+                    "Жёсткая система — подсказки решателя: maxStep=0.01, relTol=1e-6, absTol=1e-9.",
             recommendedMaxStep = 0.01,
             recommendedRelTol = 1e-6,
             recommendedAbsTol = 1e-9,
@@ -189,10 +214,13 @@ class DataSeeder(
     private fun seedRosenzweigMacArthur(conn: Connection) {
         val id = UUID.randomUUID()
         insertModel(
-            conn, id, "ROSENZWEIG_MACARTHUR",
+            conn,
+            id,
+            "ROSENZWEIG_MACARTHUR",
             name = "Rosenzweig-MacArthur — хищник-жертва с насыщением",
-            description = "Лог. рост жертвы + функциональная реакция II типа: f(x)=a·x/(1+a·b·x). " +
-                "Параметры: r, K, a, b, eps, m.",
+            description =
+                "Лог. рост жертвы + функциональная реакция II типа: f(x)=a·x/(1+a·b·x). " +
+                    "Параметры: r, K, a, b, eps, m.",
         )
         listOf("r", "K", "a", "b", "eps", "m").forEach {
             insertRange(conn, id, it, min = 0.0, minExclusive = true)
@@ -212,25 +240,30 @@ class DataSeeder(
         recommendedRelTol: Double? = null,
         recommendedAbsTol: Double? = null,
     ) {
-        conn.prepareStatement(
-            "INSERT INTO model_templates " +
-                "(id, code, name, description, solver_type, " +
-                "recommended_max_step, recommended_rel_tol, recommended_abs_tol) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-        ).use { ps ->
-            ps.setObject(1, id)
-            ps.setString(2, code)
-            ps.setString(3, name)
-            ps.setString(4, description)
-            ps.setString(5, solverType)
-            setNullableDouble(ps, 6, recommendedMaxStep)
-            setNullableDouble(ps, 7, recommendedRelTol)
-            setNullableDouble(ps, 8, recommendedAbsTol)
-            ps.executeUpdate()
-        }
+        conn
+            .prepareStatement(
+                "INSERT INTO model_templates " +
+                    "(id, code, name, description, solver_type, " +
+                    "recommended_max_step, recommended_rel_tol, recommended_abs_tol) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            ).use { ps ->
+                ps.setObject(1, id)
+                ps.setString(2, code)
+                ps.setString(3, name)
+                ps.setString(4, description)
+                ps.setString(5, solverType)
+                setNullableDouble(ps, 6, recommendedMaxStep)
+                setNullableDouble(ps, 7, recommendedRelTol)
+                setNullableDouble(ps, 8, recommendedAbsTol)
+                ps.executeUpdate()
+            }
     }
 
-    private fun setNullableDouble(ps: java.sql.PreparedStatement, idx: Int, value: Double?) {
+    private fun setNullableDouble(
+        ps: java.sql.PreparedStatement,
+        idx: Int,
+        value: Double?,
+    ) {
         if (value == null) ps.setNull(idx, Types.DOUBLE) else ps.setDouble(idx, value)
     }
 
@@ -243,12 +276,13 @@ class DataSeeder(
         minExclusive: Boolean = false,
         maxExclusive: Boolean = false,
     ) {
-        val rules = buildMap<String, Any> {
-            min?.let { put("min", it) }
-            max?.let { put("max", it) }
-            if (minExclusive) put("minExclusive", true)
-            if (maxExclusive) put("maxExclusive", true)
-        }
+        val rules =
+            buildMap<String, Any> {
+                min?.let { put("min", it) }
+                max?.let { put("max", it) }
+                if (minExclusive) put("minExclusive", true)
+                if (maxExclusive) put("maxExclusive", true)
+            }
         insertValidator(
             conn,
             modelId = modelId,
@@ -284,18 +318,19 @@ class DataSeeder(
         targetField: String,
         rules: Map<String, Any>,
     ) {
-        conn.prepareStatement(
-            "INSERT INTO validators (id, name, check_type, target_kind, target_field, rules, model_template_id) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?)"
-        ).use { ps ->
-            ps.setObject(1, UUID.randomUUID())
-            ps.setString(2, name)
-            ps.setString(3, checkType)
-            ps.setString(4, "PARAMETER")
-            ps.setString(5, targetField)
-            ps.setString(6, codec.encode(rules))
-            ps.setObject(7, modelId)
-            ps.executeUpdate()
-        }
+        conn
+            .prepareStatement(
+                "INSERT INTO validators (id, name, check_type, target_kind, target_field, rules, model_template_id) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            ).use { ps ->
+                ps.setObject(1, UUID.randomUUID())
+                ps.setString(2, name)
+                ps.setString(3, checkType)
+                ps.setString(4, "PARAMETER")
+                ps.setString(5, targetField)
+                ps.setString(6, codec.encode(rules))
+                ps.setObject(7, modelId)
+                ps.executeUpdate()
+            }
     }
 }

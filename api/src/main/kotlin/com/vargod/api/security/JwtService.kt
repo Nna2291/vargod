@@ -21,25 +21,30 @@ import javax.crypto.spec.SecretKeySpec
  * который мы регистрируем в [com.vargod.api.security.SecurityConfig].
  */
 @Service
-class JwtService(private val config: AppConfig) {
-
+class JwtService(
+    private val config: AppConfig,
+) {
     private val signer = MACSigner(secretBytes(config.jwtSecret))
 
     fun issue(user: User): IssuedToken {
         val now = Instant.now()
         val expires = now.plusSeconds(config.jwtTtlSeconds)
-        val claims = JWTClaimsSet.Builder()
-            .subject(user.id.toString())
-            .issuer(ISSUER)
-            .audience(AUDIENCE)
-            .claim("email", user.email)
-            .claim("role", user.role.name)
-            .issueTime(Date.from(now))
-            .expirationTime(Date.from(expires))
-            .build()
-        val header = JWSHeader.Builder(JWSAlgorithm.HS256)
-            .type(JOSEObjectType.JWT)
-            .build()
+        val claims =
+            JWTClaimsSet
+                .Builder()
+                .subject(user.id.toString())
+                .issuer(ISSUER)
+                .audience(AUDIENCE)
+                .claim("email", user.email)
+                .claim("role", user.role.name)
+                .issueTime(Date.from(now))
+                .expirationTime(Date.from(expires))
+                .build()
+        val header =
+            JWSHeader
+                .Builder(JWSAlgorithm.HS256)
+                .type(JOSEObjectType.JWT)
+                .build()
         val jwt = SignedJWT(header, claims).apply { sign(signer) }
         return IssuedToken(token = jwt.serialize(), expiresAt = expires)
     }
@@ -62,5 +67,8 @@ class JwtService(private val config: AppConfig) {
         }
     }
 
-    data class IssuedToken(val token: String, val expiresAt: Instant)
+    data class IssuedToken(
+        val token: String,
+        val expiresAt: Instant,
+    )
 }

@@ -27,7 +27,6 @@ import java.util.UUID
 @Feature("ExperimentRepository")
 @DisplayName("JdbcExperimentRepository — classical style (embedded PostgreSQL)")
 class JdbcExperimentRepositoryTest : DbTestBase() {
-
     private lateinit var sut: JdbcExperimentRepository
 
     private val owner = UUID.randomUUID()

@@ -18,8 +18,13 @@ import com.vargod.engine.validation.RuleParamsSchema
  */
 interface ConstraintRule {
     fun type(): String
+
     fun paramsSchema(): RuleParamsSchema
-    fun check(values: Map<String, Any>, params: Map<String, Any>): Boolean
+
+    fun check(
+        values: Map<String, Any>,
+        params: Map<String, Any>,
+    ): Boolean
 
     /**
      * Дефолт делегирует [RuleParamsSchema.validate]. Правило может переопределить

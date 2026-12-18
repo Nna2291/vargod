@@ -18,7 +18,6 @@ data class AppConfig(
     val simulationRelativeTolerance: Double,
     /** Абсолютная точность ОДУ-решателя. */
     val simulationAbsoluteTolerance: Double,
-    // ----- Auth (P1) -----
     /** Секрет для подписи JWT (HS256). Минимум 32 байта. */
     val jwtSecret: String,
     /** Время жизни токена в секундах (по умолчанию час). */

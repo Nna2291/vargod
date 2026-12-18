@@ -11,6 +11,7 @@ import java.util.UUID
  */
 interface AuditLogRepository {
     fun save(entry: AuditEntry): AuditEntry
+
     fun find(filter: AuditLogFilter): List<AuditEntry>
 }
 

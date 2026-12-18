@@ -21,17 +21,23 @@ class AuthServiceImpl(
     private val userRepository: UserRepository,
     private val userService: UserService,
 ) : AuthService {
-
     private val log = LoggerFactory.getLogger(AuthServiceImpl::class.java)
     private val verifier = BCrypt.verifyer()
 
-    override fun register(email: String, plainPassword: String, role: Role): User {
+    override fun register(
+        email: String,
+        plainPassword: String,
+        role: Role,
+    ): User {
         val user = userService.create(email = email, plainPassword = plainPassword, role = role)
         log.info("Зарегистрирован пользователь {} с ролью {}", user.email, user.role)
         return user
     }
 
-    override fun authenticate(email: String, plainPassword: String): User {
+    override fun authenticate(
+        email: String,
+        plainPassword: String,
+    ): User {
         val user = userRepository.findByEmail(email)
         if (user == null) {
             // Симулируем работу с хешем, чтобы атакующий не отличал «нет email»
@@ -40,13 +46,14 @@ class AuthServiceImpl(
             log.warn("Неуспешная попытка входа: email '{}' не найден", email)
             throw InvalidCredentialsException()
         }
-        val ok = try {
-            verifier.verify(plainPassword.toCharArray(), user.passwordHash).verified
-        } catch (e: IllegalArgumentException) {
-            // Битый хеш в БД (например, '!INVALID' от legacy-бэкфилла V3).
-            log.warn("Неверный формат хеша для пользователя {}: {}", user.email, e.message)
-            false
-        }
+        val ok =
+            try {
+                verifier.verify(plainPassword.toCharArray(), user.passwordHash).verified
+            } catch (e: IllegalArgumentException) {
+                // Битый хеш в БД (например, '!INVALID' от legacy-бэкфилла V3).
+                log.warn("Неверный формат хеша для пользователя {}: {}", user.email, e.message)
+                false
+            }
         if (!ok) {
             log.warn("Неуспешная попытка входа: неверный пароль для {}", user.email)
             throw InvalidCredentialsException()

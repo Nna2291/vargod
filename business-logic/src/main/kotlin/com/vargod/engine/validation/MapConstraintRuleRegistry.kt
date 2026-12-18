@@ -3,8 +3,9 @@ package com.vargod.engine.validation
 import com.vargod.engine.ConstraintRule
 import com.vargod.engine.ConstraintRuleRegistry
 
-class MapConstraintRuleRegistry(rules: List<ConstraintRule>) : ConstraintRuleRegistry {
-
+class MapConstraintRuleRegistry(
+    rules: List<ConstraintRule>,
+) : ConstraintRuleRegistry {
     private val byType: Map<String, ConstraintRule>
 
     init {

@@ -32,7 +32,6 @@ class AdminExperimentController(
     private val auditLogService: AuditLogService,
     private val userService: UserService,
 ) {
-
     private val log = LoggerFactory.getLogger(AdminExperimentController::class.java)
 
     @Operation(summary = "Все эксперименты с пагинацией (limit/offset)")
@@ -45,23 +44,32 @@ class AdminExperimentController(
     @Operation(summary = "Принудительно удалить эксперимент любого пользователя")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun forceDelete(@PathVariable id: UUID, currentUser: CurrentUser) {
+    fun forceDelete(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ) {
         // Снимок до удаления — в payload журнала.
-        val existing = experimentRepository.findById(id)
-            ?: throw NotFoundException("Experiment", id)
+        val existing =
+            experimentRepository.findById(id)
+                ?: throw NotFoundException("Experiment", id)
         experimentRepository.deleteById(id)
-        log.info("Admin {} принудительно удалил эксперимент {} (владелец {})",
-            currentUser.email, id, existing.userId)
+        log.info(
+            "Admin {} принудительно удалил эксперимент {} (владелец {})",
+            currentUser.email,
+            id,
+            existing.userId,
+        )
         auditLogService.log(
             actor = userService.getById(currentUser.id),
             action = AuditActions.EXPERIMENT_FORCE_DELETE,
             targetType = "EXPERIMENT",
             targetId = id,
-            payload = mapOf(
-                "name" to existing.name,
-                "ownerUserId" to existing.userId.toString(),
-                "status" to existing.status.name,
-            ),
+            payload =
+                mapOf(
+                    "name" to existing.name,
+                    "ownerUserId" to existing.userId.toString(),
+                    "status" to existing.status.name,
+                ),
         )
     }
 }

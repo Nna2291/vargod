@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JdbcExperimentRepository — London style (mocked JDBC)" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-27T08:59:46" hostname="8caa98565aa5" time="2.529">
+  <properties/>
+  <testcase name="save - failure in the middle of the transaction rolls back and restores autocommit()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryLondonTest" time="2.529"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

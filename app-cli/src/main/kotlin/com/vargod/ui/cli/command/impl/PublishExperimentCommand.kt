@@ -6,8 +6,13 @@ import java.util.UUID
 
 class PublishExperimentCommand : Command {
     override fun name(): String = "publish"
+
     override fun help(): String = "publish <id>                  — publish your experiment (set isPublic=true)"
-    override fun execute(args: List<String>, ctx: CommandContext) {
+
+    override fun execute(
+        args: List<String>,
+        ctx: CommandContext,
+    ) {
         require(args.isNotEmpty()) { "Usage: publish <id>" }
         val userId = ctx.session.requireUserId()
         val id = UUID.fromString(args.first())

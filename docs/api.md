@@ -193,6 +193,16 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
 
 ---
 
+## `/api/integrations/geolocation` — внешний IP geolocation provider
+
+| Метод | Путь | Auth | Описание |
+| --- | --- | --- | --- |
+| GET | `/api/integrations/geolocation/{ip}` | JWT | Геолокация IP через настроенный провайдер. Возвращает `ip`, `city`, `region`, `country`, `countryName`, координаты и `timezone`. Ошибка upstream возвращается как 502 `EXTERNAL_PROVIDER_ERROR`. |
+
+Режим работы задаётся переменной `VARGOD_GEOLOCATION_BASE_URL`: `https://ipwho.is` для реального сервиса или `http://geolocation-mock:8080` для WireMock из Compose. Копия контракта провайдера находится в [geolocation-provider.openapi.yaml](contracts/geolocation-provider.openapi.yaml).
+
+---
+
 ## CORS
 
 Контролируется `VARGOD_CORS_ALLOWED_ORIGINS` (через запятую). По умолчанию dev-список:

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JdbcExperimentRepository — classical style (embedded PostgreSQL)" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-26T21:40:08" hostname="450178dc11ef" time="1.297">
+  <properties/>
+  <testcase name="findAllPublic - no public experiments gives empty list()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.128"/>
+  <testcase name="findAllByIds - empty id list gives empty result()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.091"/>
+  <testcase name="findAllByUserId - returns only experiments of that user in creation order()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.236"/>
+  <testcase name="findAllPublic - returns public experiments with their results()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.115"/>
+  <testcase name="findAllByUserId - user without experiments gets empty list()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.059"/>
+  <testcase name="findAllPaginated - limit 0 is rejected()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.043"/>
+  <testcase name="deleteById - unknown id is a silent no-op()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.071"/>
+  <testcase name="findAllPaginated - second page of size 2 holds the oldest experiment()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.086"/>
+  <testcase name="findAllByIds - returns only the requested experiments()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.086"/>
+  <testcase name="deleteById - removes experiment together with parameters and result()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.084"/>
+  <testcase name="save - name of 256 characters is rejected before touching the database()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.049"/>
+  <testcase name="findById - restores saved experiment with parameters and validator snapshot()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.124"/>
+  <testcase name="findById - unknown id gives null()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.035"/>
+  <testcase name="save - second save updates status, stores result and does not duplicate children()" classname="com.vargod.repository.jdbc.JdbcExperimentRepositoryTest" time="0.049"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Nov 26, 2026 9:40:07 PM org.flywaydb.core.FlywayExecutor execute
+INFO: Database: jdbc:postgresql://test-db:5432/vargod_test?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&assumeMinServerVersion=9.1&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=10&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&sendBufferSize=-1&socketTimeout=0&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbValidate validate
+INFO: Successfully validated 7 migrations (execution time 00:00.033s)
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFO: Current version of schema "public": 7
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFO: Schema "public" is up to date. No migration necessary.
+]]></system-err>
+</testsuite>

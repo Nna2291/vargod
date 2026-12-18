@@ -1,11 +1,3 @@
-// Корневой build-файл мультимодульного проекта Vargod.
-// Каждый модуль (domain, data-access, business-logic, app-cli, api) компилируется
-// в отдельный файл программной сборки (JAR) — отдельную единицу развёртывания.
-// Здесь — общая конфигурация, применяемая ко всем модулям, и тестовая
-// инфраструктура (ТиОПО, ЛР1): покрытие JaCoCo, отчёт Allure, случайный порядок,
-// офлайн-режим, управление числом тестовых процессов. Подробности —
-// docs/lab-reports/tiopo-lab1.md.
-
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
@@ -15,22 +7,9 @@ plugins {
     id("io.spring.dependency-management") version "1.1.6" apply false
     id("io.qameta.allure") version "2.12.0" apply false
     id("io.qameta.allure-aggregate-report") version "2.12.0"
+    id("org.jlleitschuh.gradle.ktlint") version "12.1.2" apply false
     jacoco
 }
-
-// ---------------------------------------------------------------------------
-//  Параметры запуска тестов (передаются как -P<имя>[=значение])
-// ---------------------------------------------------------------------------
-//  -PrandomOrder            случайный порядок классов и методов (JUnit 5 Random orderers)
-//  -PrandomSeed=<long>      то же, но с фиксированным seed (воспроизведение «упавшего» порядка)
-//  -Poffline                режим без сети: исключаются тесты с тегом "db",
-//                           java.net-сокеты тестовой JVM направляются в «мёртвый» SOCKS-прокси
-//  -PincludeTags=a,b        запускать только тесты с указанными JUnit-тегами
-//  -PexcludeTags=a,b        исключить тесты с указанными JUnit-тегами
-//  -PmaxForks=<n>           число параллельных тестовых JVM на один модуль (Test.maxParallelForks)
-//  -PforkEvery=<n>          перезапускать тестовую JVM после каждых n тест-классов (Test.forkEvery)
-//  -Pthreads=<n>            параллельное выполнение JUnit 5 внутри одной JVM в n потоков
-//  -PtestHeap=<size>        максимальный heap тестовой JVM (по умолчанию 512m)
 
 fun Project.flag(name: String): Boolean =
     findProperty(name)?.toString()?.let { it.isEmpty() || it.toBoolean() } ?: false
@@ -48,14 +27,8 @@ val maxForks: Int = findProperty("maxForks")?.toString()?.toInt() ?: 1
 val forkEveryClasses: Long = findProperty("forkEvery")?.toString()?.toLong() ?: 0L
 val junitThreads: Int? = findProperty("threads")?.toString()?.toInt()
 
-/** Модули — объекты тестирования ЛР1: бизнес-логика и доступ к данным. */
 val testedModules = listOf(":business-logic", ":data-access")
 
-/**
- * Область подсчёта покрытия: основные классы ЛР1 и их зависимости внутри компонента.
- *  - бизнес-логика: ExperimentServiceImpl и движки, которые он вызывает;
- *  - доступ к данным: JdbcExperimentRepository и его маппинг строк / JSON.
- */
 val coverageScope = mapOf(
     ":business-logic" to listOf(
         "com/vargod/service/impl/ExperimentServiceImpl*.class",
@@ -80,6 +53,12 @@ jacoco {
 
 subprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
+
+    extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        version.set("1.3.1")
+    }
+
 
     group = "com.vargod"
     version = "1.0.0"

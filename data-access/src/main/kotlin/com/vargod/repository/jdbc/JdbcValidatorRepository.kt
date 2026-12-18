@@ -20,37 +20,43 @@ class JdbcValidatorRepository(
     private val dataSource: DataSource,
     private val codec: JsonCodec = JsonCodec(),
 ) : ValidatorRepository {
-
-    override fun findAll(modelTemplateId: UUID?): List<Validator> = wrap("findAll") {
-        val (where, binds) = if (modelTemplateId == null) {
-            "" to emptyList<Any>()
-        } else {
-            " WHERE model_template_id = ?" to listOf(modelTemplateId)
-        }
-        dataSource.connection.use { conn ->
-            conn.prepareStatement("SELECT $COLS FROM validators$where ORDER BY created_at").use { ps ->
-                binds.forEachIndexed { i, v -> ps.setObject(i + 1, v) }
-                ps.executeQuery().use { rs ->
-                    val out = mutableListOf<Validator>()
-                    while (rs.next()) out += rs.readValidator(codec)
-                    out
+    override fun findAll(modelTemplateId: UUID?): List<Validator> =
+        wrap("findAll") {
+            val (where, binds) =
+                if (modelTemplateId == null) {
+                    "" to emptyList<Any>()
+                } else {
+                    " WHERE model_template_id = ?" to listOf(modelTemplateId)
+                }
+            dataSource.connection.use { conn ->
+                conn.prepareStatement("SELECT $COLS FROM validators$where ORDER BY created_at").use { ps ->
+                    binds.forEachIndexed { i, v -> ps.setObject(i + 1, v) }
+                    ps.executeQuery().use { rs ->
+                        val out = mutableListOf<Validator>()
+                        while (rs.next()) out += rs.readValidator(codec)
+                        out
+                    }
                 }
             }
         }
-    }
 
-    override fun findById(id: UUID): Validator? = wrap("findById") {
-        dataSource.connection.use { conn ->
-            conn.prepareStatement("SELECT $COLS FROM validators WHERE id = ?").use { ps ->
-                ps.setObject(1, id)
-                ps.executeQuery().use { rs ->
-                    if (rs.next()) rs.readValidator(codec) else null
+    override fun findById(id: UUID): Validator? =
+        wrap("findById") {
+            dataSource.connection.use { conn ->
+                conn.prepareStatement("SELECT $COLS FROM validators WHERE id = ?").use { ps ->
+                    ps.setObject(1, id)
+                    ps.executeQuery().use { rs ->
+                        if (rs.next()) rs.readValidator(codec) else null
+                    }
                 }
             }
         }
-    }
 
-    override fun save(validator: Validator, modelTemplateId: UUID, createdBy: UUID?): Validator =
+    override fun save(
+        validator: Validator,
+        modelTemplateId: UUID,
+        createdBy: UUID?,
+    ): Validator =
         wrap("save") {
             val now = OffsetDateTime.now(ZoneOffset.UTC)
             dataSource.connection.use { conn ->
@@ -71,40 +77,46 @@ class JdbcValidatorRepository(
             validator
         }
 
-    override fun update(validator: Validator): Validator = wrap("update") {
-        val now = OffsetDateTime.now(ZoneOffset.UTC)
-        dataSource.connection.use { conn ->
-            conn.prepareStatement(SQL_UPDATE).use { ps ->
-                ps.setString(1, validator.name)
-                ps.setString(2, validator.checkType.name)
-                ps.setString(3, validator.targetKind.name)
-                ps.setString(4, validator.targetField)
-                ps.setString(5, codec.encode(validator.rules))
-                ps.setObject(6, now)
-                ps.setObject(7, validator.id)
-                if (ps.executeUpdate() == 0) {
-                    throw PersistenceException("Validator not found for update: ${validator.id}")
+    override fun update(validator: Validator): Validator =
+        wrap("update") {
+            val now = OffsetDateTime.now(ZoneOffset.UTC)
+            dataSource.connection.use { conn ->
+                conn.prepareStatement(SQL_UPDATE).use { ps ->
+                    ps.setString(1, validator.name)
+                    ps.setString(2, validator.checkType.name)
+                    ps.setString(3, validator.targetKind.name)
+                    ps.setString(4, validator.targetField)
+                    ps.setString(5, codec.encode(validator.rules))
+                    ps.setObject(6, now)
+                    ps.setObject(7, validator.id)
+                    if (ps.executeUpdate() == 0) {
+                        throw PersistenceException("Validator not found for update: ${validator.id}")
+                    }
                 }
             }
+            validator
         }
-        validator
-    }
 
-    override fun deleteById(id: UUID) = wrap("deleteById") {
-        dataSource.connection.use { conn ->
-            conn.prepareStatement("DELETE FROM validators WHERE id = ?").use { ps ->
-                ps.setObject(1, id)
-                ps.executeUpdate()
+    override fun deleteById(id: UUID) =
+        wrap("deleteById") {
+            dataSource.connection.use { conn ->
+                conn.prepareStatement("DELETE FROM validators WHERE id = ?").use { ps ->
+                    ps.setObject(1, id)
+                    ps.executeUpdate()
+                }
             }
+            Unit
         }
-        Unit
-    }
 
-    private fun <T> wrap(label: String, block: () -> T): T = try {
-        block()
-    } catch (e: SQLException) {
-        throw PersistenceException("JdbcValidatorRepository.$label failed: ${e.message}", e)
-    }
+    private fun <T> wrap(
+        label: String,
+        block: () -> T,
+    ): T =
+        try {
+            block()
+        } catch (e: SQLException) {
+            throw PersistenceException("JdbcValidatorRepository.$label failed: ${e.message}", e)
+        }
 
     private companion object {
         // ResultSetMappers.readValidator читает именно эти колонки.

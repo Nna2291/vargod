@@ -12,21 +12,26 @@ import com.vargod.ui.cli.command.CommandContext
  */
 class RegisterCommand : Command {
     override fun name(): String = "register"
+
     override fun help(): String =
         "register <email> [password]   — create a new RESEARCHER account; password prompted if omitted"
 
-    override fun execute(args: List<String>, ctx: CommandContext) {
+    override fun execute(
+        args: List<String>,
+        ctx: CommandContext,
+    ) {
         if (args.isEmpty()) {
             ctx.console.writeError("usage: register <email> [password]")
             return
         }
         val email = args[0]
-        val password = args.getOrNull(1)
-            ?: ctx.console.readPassword("password (min 8 chars): ")
-            ?: run {
-                ctx.console.writeError("password input cancelled")
-                return
-            }
+        val password =
+            args.getOrNull(1)
+                ?: ctx.console.readPassword("password (min 8 chars): ")
+                ?: run {
+                    ctx.console.writeError("password input cancelled")
+                    return
+                }
         val user = ctx.authService.register(email = email, plainPassword = password)
         ctx.session.loginAs(user)
         ctx.console.write("→ registered and logged in as ${user.email} (${user.role})")

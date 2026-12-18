@@ -1,0 +1,45 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :api:checkKotlinGradlePluginConfigurationErrors
+> Task :business-logic:checkKotlinGradlePluginConfigurationErrors
+> Task :domain:checkKotlinGradlePluginConfigurationErrors
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava NO-SOURCE
+> Task :business-logic:compileKotlin UP-TO-DATE
+> Task :business-logic:compileJava NO-SOURCE
+> Task :data-access:checkKotlinGradlePluginConfigurationErrors
+> Task :data-access:compileKotlin UP-TO-DATE
+> Task :data-access:compileJava NO-SOURCE
+> Task :api:compileKotlin UP-TO-DATE
+> Task :api:compileJava NO-SOURCE
+> Task :api:processResources UP-TO-DATE
+> Task :api:classes UP-TO-DATE
+> Task :api:compileTestKotlin UP-TO-DATE
+> Task :api:compileTestJava NO-SOURCE
+> Task :api:processTestResources UP-TO-DATE
+> Task :api:testClasses UP-TO-DATE
+> Task :business-logic:processResources NO-SOURCE
+> Task :business-logic:classes UP-TO-DATE
+> Task :business-logic:jar UP-TO-DATE
+> Task :data-access:processResources UP-TO-DATE
+> Task :data-access:classes UP-TO-DATE
+> Task :data-access:jar UP-TO-DATE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+
+> Task :api:test
+
+RunCucumberTest > Cucumber > JWT authentication > com.vargod.api.behavior.RunCucumberTest.A registered researcher can log in and call a protected endpoint SKIPPED
+
+RunCucumberTest > Cucumber > JWT authentication > com.vargod.api.behavior.RunCucumberTest.Invalid credentials are rejected and logged SKIPPED
+
+RunCucumberTest > Cucumber > JWT authentication > com.vargod.api.behavior.RunCucumberTest.Second factor, attempt limit, recovery and planned password change SKIPPED
+
+RunCucumberTest > Cucumber > External geolocation provider > com.vargod.api.behavior.RunCucumberTest.A researcher looks up an IP through the real provider SKIPPED
+[:api:test] tests: 6, passed: 2, failed: 0, skipped: 4
+
+> Task :api:jacocoTestReport
+
+BUILD SUCCESSFUL in 6s
+17 actionable tasks: 6 executed, 11 up-to-date

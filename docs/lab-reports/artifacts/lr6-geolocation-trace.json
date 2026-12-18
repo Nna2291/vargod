@@ -1,0 +1,707 @@
+{
+  "traceID": "b5a0c1236807bf9e831ea932706de85c",
+  "spans": [
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "47b4463bec249359",
+      "operationName": "http get /api/integrations/geolocation/{ip}",
+      "references": [],
+      "startTime": 1797543337161844,
+      "duration": 46881,
+      "tags": [
+        {
+          "key": "exception",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "/api/integrations/geolocation/8.8.8.8"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "method",
+          "type": "string",
+          "value": "GET"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "outcome",
+          "type": "string",
+          "value": "SUCCESS"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "value": "200"
+        },
+        {
+          "key": "uri",
+          "type": "string",
+          "value": "/api/integrations/geolocation/{ip}"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "6210850ff66687c4",
+      "operationName": "authenticate bearertoken",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "80c7fd77832d6b48"
+        }
+      ],
+      "startTime": 1797543337163968,
+      "duration": 6331,
+      "tags": [
+        {
+          "key": "authentication.failure.type",
+          "type": "string",
+          "value": "n/a"
+        },
+        {
+          "key": "authentication.method",
+          "type": "string",
+          "value": "ProviderManager"
+        },
+        {
+          "key": "authentication.request.type",
+          "type": "string",
+          "value": "BearerTokenAuthenticationToken"
+        },
+        {
+          "key": "authentication.result.type",
+          "type": "string",
+          "value": "JwtAuthenticationToken"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "b4ffeef758e455cf",
+      "operationName": "authorize request",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "80c7fd77832d6b48"
+        }
+      ],
+      "startTime": 1797543337170562,
+      "duration": 494,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "spring.security.authentication.authorities",
+          "type": "string",
+          "value": "[ROLE_RESEARCHER]"
+        },
+        {
+          "key": "spring.security.authentication.type",
+          "type": "string",
+          "value": "JwtAuthenticationToken"
+        },
+        {
+          "key": "spring.security.authorization.decision",
+          "type": "string",
+          "value": "true"
+        },
+        {
+          "key": "spring.security.authorization.decision.details",
+          "type": "string",
+          "value": "AuthorizationDecision [granted=true]"
+        },
+        {
+          "key": "spring.security.object",
+          "type": "string",
+          "value": "request"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "80c7fd77832d6b48",
+      "operationName": "security filterchain before",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "47b4463bec249359"
+        }
+      ],
+      "startTime": 1797543337162553,
+      "duration": 8608,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "security.security.reached.filter.section",
+          "type": "string",
+          "value": "before"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "spring.security.filterchain.position",
+          "type": "string",
+          "value": "13"
+        },
+        {
+          "key": "spring.security.filterchain.size",
+          "type": "string",
+          "value": "13"
+        },
+        {
+          "key": "spring.security.reached.filter.name",
+          "type": "string",
+          "value": "AuthorizationFilter"
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before DisableEncodeUrlFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before WebAsyncManagerIntegrationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before SecurityContextHolderFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before HeaderWriterFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before CorsFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before LogoutFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337162000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before BearerTokenAuthenticationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before RequestCacheAwareFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before SecurityContextHolderAwareRequestFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before AnonymousAuthenticationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before SessionManagementFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before ExceptionTranslationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337170000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "before AuthorizationFilter"
+            }
+          ]
+        }
+      ],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "47fef376112b43b2",
+      "operationName": "http get",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "a3646d4d0cb2421e"
+        }
+      ],
+      "startTime": 1797543337177500,
+      "duration": 14818,
+      "tags": [
+        {
+          "key": "client.name",
+          "type": "string",
+          "value": "geolocation-mock"
+        },
+        {
+          "key": "exception",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://geolocation-mock:8080/8.8.8.8"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "method",
+          "type": "string",
+          "value": "GET"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "outcome",
+          "type": "string",
+          "value": "SUCCESS"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "value": "200"
+        },
+        {
+          "key": "uri",
+          "type": "string",
+          "value": "/{ip}"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "a3646d4d0cb2421e",
+      "operationName": "secured request",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "47b4463bec249359"
+        }
+      ],
+      "startTime": 1797543337171181,
+      "duration": 36950,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "b5a0c1236807bf9e831ea932706de85c",
+      "spanID": "b63f69aabbe3185c",
+      "operationName": "security filterchain after",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "b5a0c1236807bf9e831ea932706de85c",
+          "spanID": "47b4463bec249359"
+        }
+      ],
+      "startTime": 1797543337208183,
+      "duration": 349,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "org.springframework.boot"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "3.3.5"
+        },
+        {
+          "key": "security.security.reached.filter.section",
+          "type": "string",
+          "value": "after"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "spring.security.filterchain.position",
+          "type": "string",
+          "value": "13"
+        },
+        {
+          "key": "spring.security.filterchain.size",
+          "type": "string",
+          "value": "13"
+        },
+        {
+          "key": "spring.security.reached.filter.name",
+          "type": "string",
+          "value": "DisableEncodeUrlFilter"
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after AuthorizationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after ExceptionTranslationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after SessionManagementFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after AnonymousAuthenticationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after SecurityContextHolderAwareRequestFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after RequestCacheAwareFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after BearerTokenAuthenticationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after LogoutFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after CorsFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after HeaderWriterFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after SecurityContextHolderFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after WebAsyncManagerIntegrationFilter"
+            }
+          ]
+        },
+        {
+          "timestamp": 1797543337208000,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "after DisableEncodeUrlFilter"
+            }
+          ]
+        }
+      ],
+      "processID": "p1",
+      "warnings": null
+    }
+  ],
+  "processes": {
+    "p1": {
+      "serviceName": "vargod-api",
+      "tags": [
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "java"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.37.0"
+        }
+      ]
+    }
+  },
+  "warnings": null
+}

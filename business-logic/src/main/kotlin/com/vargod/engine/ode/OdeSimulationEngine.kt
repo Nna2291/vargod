@@ -20,8 +20,10 @@ class OdeSimulationEngine(
     private val minStep: Double = 1.0e-8,
     private val maxStep: Double = 1.0,
 ) : SimulationEngine {
-
-    override fun solve(model: ModelTemplate, params: ParameterSet): SimulationResult {
+    override fun solve(
+        model: ModelTemplate,
+        params: ParameterSet,
+    ): SimulationResult {
         require(params.tEnd > params.tStart) { "tEnd (${params.tEnd}) must be greater than tStart (${params.tStart})" }
         require(params.step > 0.0) { "step must be positive, got ${params.step}" }
 
@@ -39,13 +41,24 @@ class OdeSimulationEngine(
         val timePoints = mutableListOf<Double>()
         val series: Map<String, MutableList<Double>> = varNames.associateWith { mutableListOf() }
 
-        val handler = object : FixedStepHandler {
-            override fun init(t0: Double, y0: DoubleArray, t: Double) { /* no-op */ }
-            override fun handleStep(t: Double, y: DoubleArray, yDot: DoubleArray, isLast: Boolean) {
-                timePoints.add(t)
-                varNames.forEachIndexed { idx, name -> series.getValue(name).add(y[idx]) }
+        val handler =
+            object : FixedStepHandler {
+                override fun init(
+                    t0: Double,
+                    y0: DoubleArray,
+                    t: Double,
+                ) { /* no-op */ }
+
+                override fun handleStep(
+                    t: Double,
+                    y: DoubleArray,
+                    yDot: DoubleArray,
+                    isLast: Boolean,
+                ) {
+                    timePoints.add(t)
+                    varNames.forEachIndexed { idx, name -> series.getValue(name).add(y[idx]) }
+                }
             }
-        }
         integrator.addStepHandler(StepNormalizer(params.step, handler))
 
         val finalState = initial.copyOf()
@@ -65,7 +78,10 @@ class OdeSimulationEngine(
         )
     }
 
-    private fun initialState(ode: OdeModel, params: ParameterSet): DoubleArray {
+    private fun initialState(
+        ode: OdeModel,
+        params: ParameterSet,
+    ): DoubleArray {
         val varNames = ode.variables()
         val arr = DoubleArray(varNames.size)
         for ((i, name) in varNames.withIndex()) {
@@ -79,15 +95,20 @@ class OdeSimulationEngine(
         ode: OdeModel,
         params: ParameterSet,
         varNames: List<String>,
-    ): FirstOrderDifferentialEquations = object : FirstOrderDifferentialEquations {
-        override fun getDimension(): Int = varNames.size
+    ): FirstOrderDifferentialEquations =
+        object : FirstOrderDifferentialEquations {
+            override fun getDimension(): Int = varNames.size
 
-        override fun computeDerivatives(t: Double, y: DoubleArray, yDot: DoubleArray) {
-            val derivs = ode.derivatives(y, params.values, t)
-            require(derivs.size == varNames.size) {
-                "OdeModel '${ode.code()}' produced ${derivs.size} derivatives but expected ${varNames.size}"
+            override fun computeDerivatives(
+                t: Double,
+                y: DoubleArray,
+                yDot: DoubleArray,
+            ) {
+                val derivs = ode.derivatives(y, params.values, t)
+                require(derivs.size == varNames.size) {
+                    "OdeModel '${ode.code()}' produced ${derivs.size} derivatives but expected ${varNames.size}"
+                }
+                System.arraycopy(derivs, 0, yDot, 0, derivs.size)
             }
-            System.arraycopy(derivs, 0, yDot, 0, derivs.size)
         }
-    }
 }

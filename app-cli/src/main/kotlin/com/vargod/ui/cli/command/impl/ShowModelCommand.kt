@@ -7,16 +7,23 @@ import java.util.UUID
 
 class ShowModelCommand : Command {
     override fun name(): String = "model"
+
     override fun help(): String = "model <code|id>               — show model details + validators"
 
-    override fun execute(args: List<String>, ctx: CommandContext) {
+    override fun execute(
+        args: List<String>,
+        ctx: CommandContext,
+    ) {
         require(args.isNotEmpty()) { "Usage: model <code|id>" }
         val key = args.first()
         val model = resolve(key, ctx) ?: throw NotFoundException("ModelTemplate", parseUuidOrNil(key))
         ctx.console.write(ctx.modelFormatter.render(model))
     }
 
-    private fun resolve(key: String, ctx: CommandContext): com.vargod.domain.ModelTemplate? {
+    private fun resolve(
+        key: String,
+        ctx: CommandContext,
+    ): com.vargod.domain.ModelTemplate? {
         val asUuid = runCatching { UUID.fromString(key) }.getOrNull()
         return if (asUuid != null) {
             runCatching { ctx.modelService.getById(asUuid) }.getOrNull()
@@ -25,6 +32,5 @@ class ShowModelCommand : Command {
         }
     }
 
-    private fun parseUuidOrNil(key: String): UUID =
-        runCatching { UUID.fromString(key) }.getOrElse { UUID(0, 0) }
+    private fun parseUuidOrNil(key: String): UUID = runCatching { UUID.fromString(key) }.getOrElse { UUID(0, 0) }
 }

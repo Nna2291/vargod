@@ -33,7 +33,6 @@ class AdminModelController(
     private val auditLogService: AuditLogService,
     private val userService: UserService,
 ) {
-
     private val log = LoggerFactory.getLogger(AdminModelController::class.java)
 
     @Operation(summary = "Создать шаблон модели")
@@ -43,17 +42,18 @@ class AdminModelController(
         @RequestBody req: CreateModelTemplateRequest,
         currentUser: CurrentUser,
     ): ModelTemplate {
-        val template = ModelTemplate(
-            id = UUID.randomUUID(),
-            code = req.code,
-            name = req.name,
-            description = req.description,
-            solverType = req.solverType,
-            validators = emptyList(),
-            recommendedMaxStep = req.recommendedMaxStep,
-            recommendedRelTol = req.recommendedRelTol,
-            recommendedAbsTol = req.recommendedAbsTol,
-        )
+        val template =
+            ModelTemplate(
+                id = UUID.randomUUID(),
+                code = req.code,
+                name = req.name,
+                description = req.description,
+                solverType = req.solverType,
+                validators = emptyList(),
+                recommendedMaxStep = req.recommendedMaxStep,
+                recommendedRelTol = req.recommendedRelTol,
+                recommendedAbsTol = req.recommendedAbsTol,
+            )
         val saved = modelTemplateRepository.save(template)
         log.info("Admin {} создал шаблон модели {} ({})", currentUser.email, saved.code, saved.id)
         auditLogService.log(
@@ -73,17 +73,19 @@ class AdminModelController(
         @RequestBody req: UpdateModelTemplateRequest,
         currentUser: CurrentUser,
     ): ModelTemplate {
-        val existing = modelTemplateRepository.findById(id)
-            ?: throw NotFoundException("ModelTemplate", id)
-        val updated = existing.copy(
-            code = req.code,
-            name = req.name,
-            description = req.description,
-            solverType = req.solverType,
-            recommendedMaxStep = req.recommendedMaxStep,
-            recommendedRelTol = req.recommendedRelTol,
-            recommendedAbsTol = req.recommendedAbsTol,
-        )
+        val existing =
+            modelTemplateRepository.findById(id)
+                ?: throw NotFoundException("ModelTemplate", id)
+        val updated =
+            existing.copy(
+                code = req.code,
+                name = req.name,
+                description = req.description,
+                solverType = req.solverType,
+                recommendedMaxStep = req.recommendedMaxStep,
+                recommendedRelTol = req.recommendedRelTol,
+                recommendedAbsTol = req.recommendedAbsTol,
+            )
         val saved = modelTemplateRepository.save(updated)
         log.info("Admin {} обновил шаблон модели {}", currentUser.email, id)
         auditLogService.log(
@@ -99,9 +101,13 @@ class AdminModelController(
     @Operation(summary = "Удалить шаблон модели")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun delete(@PathVariable id: UUID, currentUser: CurrentUser) {
-        val existing = modelTemplateRepository.findById(id)
-            ?: throw NotFoundException("ModelTemplate", id)
+    fun delete(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ) {
+        val existing =
+            modelTemplateRepository.findById(id)
+                ?: throw NotFoundException("ModelTemplate", id)
         modelTemplateRepository.deleteById(id)
         log.info("Admin {} удалил шаблон модели {} ({})", currentUser.email, existing.code, id)
         auditLogService.log(

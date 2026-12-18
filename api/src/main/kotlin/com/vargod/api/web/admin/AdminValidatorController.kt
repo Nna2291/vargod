@@ -33,18 +33,19 @@ class AdminValidatorController(
     private val auditLogService: AuditLogService,
     private val userService: UserService,
 ) {
-
     private val log = LoggerFactory.getLogger(AdminValidatorController::class.java)
 
     @Operation(summary = "Список валидаторов; опционально фильтр по modelTemplateId")
     @GetMapping("/validators")
-    fun list(@RequestParam(required = false) modelTemplateId: UUID?): List<ValidatorView> =
-        validatorAdminService.list(modelTemplateId).map(ValidatorView::of)
+    fun list(
+        @RequestParam(required = false) modelTemplateId: UUID?,
+    ): List<ValidatorView> = validatorAdminService.list(modelTemplateId).map(ValidatorView::of)
 
     @Operation(summary = "Получить валидатор по ID")
     @GetMapping("/validators/{id}")
-    fun get(@PathVariable id: UUID): ValidatorView =
-        ValidatorView.of(validatorAdminService.get(id))
+    fun get(
+        @PathVariable id: UUID,
+    ): ValidatorView = ValidatorView.of(validatorAdminService.get(id))
 
     @Operation(summary = "Создать валидатор и привязать к шаблону модели")
     @PostMapping("/validators")
@@ -53,14 +54,15 @@ class AdminValidatorController(
         @RequestBody req: CreateValidatorRequest,
         currentUser: CurrentUser,
     ): ValidatorView {
-        val validator = Validator(
-            id = UUID.randomUUID(),
-            name = req.name,
-            checkType = req.checkType,
-            targetKind = req.targetKind,
-            targetField = req.targetField,
-            rules = req.rules,
-        )
+        val validator =
+            Validator(
+                id = UUID.randomUUID(),
+                name = req.name,
+                checkType = req.checkType,
+                targetKind = req.targetKind,
+                targetField = req.targetField,
+                rules = req.rules,
+            )
         val saved = validatorAdminService.create(validator, req.modelTemplateId, currentUser.id)
         log.info("Admin {} создал валидатор {} (модель {})", currentUser.email, saved.name, req.modelTemplateId)
         auditLogService.log(
@@ -68,11 +70,12 @@ class AdminValidatorController(
             action = AuditActions.VALIDATOR_CREATE,
             targetType = "VALIDATOR",
             targetId = saved.id,
-            payload = mapOf(
-                "name" to saved.name,
-                "checkType" to saved.checkType.name,
-                "modelTemplateId" to req.modelTemplateId,
-            ),
+            payload =
+                mapOf(
+                    "name" to saved.name,
+                    "checkType" to saved.checkType.name,
+                    "modelTemplateId" to req.modelTemplateId,
+                ),
         )
         return ValidatorView.of(saved)
     }
@@ -84,14 +87,15 @@ class AdminValidatorController(
         @RequestBody req: UpdateValidatorRequest,
         currentUser: CurrentUser,
     ): ValidatorView {
-        val validator = Validator(
-            id = id,
-            name = req.name,
-            checkType = req.checkType,
-            targetKind = req.targetKind,
-            targetField = req.targetField,
-            rules = req.rules,
-        )
+        val validator =
+            Validator(
+                id = id,
+                name = req.name,
+                checkType = req.checkType,
+                targetKind = req.targetKind,
+                targetField = req.targetField,
+                rules = req.rules,
+            )
         val saved = validatorAdminService.update(validator)
         log.info("Admin {} обновил валидатор {}", currentUser.email, id)
         auditLogService.log(
@@ -107,7 +111,10 @@ class AdminValidatorController(
     @Operation(summary = "Удалить валидатор")
     @DeleteMapping("/validators/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun delete(@PathVariable id: UUID, currentUser: CurrentUser) {
+    fun delete(
+        @PathVariable id: UUID,
+        currentUser: CurrentUser,
+    ) {
         validatorAdminService.delete(id)
         log.info("Admin {} удалил валидатор {}", currentUser.email, id)
         auditLogService.log(

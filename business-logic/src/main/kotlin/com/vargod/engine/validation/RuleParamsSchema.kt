@@ -7,8 +7,9 @@ package com.vargod.engine.validation
  *  2) ValidatorAdminService (P3a) валидирует payload перед сохранением, чтобы 422
  *     прилетал в момент создания валидатора, а не при попытке запустить эксперимент.
  */
-data class RuleParamsSchema(val fields: List<FieldSpec>) {
-
+data class RuleParamsSchema(
+    val fields: List<FieldSpec>,
+) {
     data class FieldSpec(
         val name: String,
         val type: ParamType,
@@ -38,23 +39,61 @@ data class RuleParamsSchema(val fields: List<FieldSpec>) {
         return errors
     }
 
-    private fun checkType(spec: FieldSpec, value: Any): String? = when (spec.type) {
-        ParamType.NUMBER -> if (value is Number) null
-            else "Parameter '${spec.name}' must be a number, got ${value.javaClass.simpleName}"
-        ParamType.INTEGER -> when (value) {
+    private fun checkType(
+        spec: FieldSpec,
+        value: Any,
+    ): String? =
+        when (spec.type) {
+            ParamType.NUMBER ->
+                numberTypeError(spec, value)
+            ParamType.INTEGER -> integerTypeError(spec, value)
+            ParamType.STRING ->
+                mismatch(spec, value is String, "a string")
+            ParamType.BOOLEAN ->
+                mismatch(spec, value is Boolean, "a boolean")
+            ParamType.LIST_OF_STRING -> stringListTypeError(spec, value)
+        }
+
+    private fun numberTypeError(
+        spec: FieldSpec,
+        value: Any,
+    ): String? = mismatch(spec, value is Number, "a number", value.javaClass.simpleName)
+
+    private fun integerTypeError(
+        spec: FieldSpec,
+        value: Any,
+    ): String? =
+        when (value) {
             is Int, is Long, is Short, is Byte -> null
-            is Number -> if (value.toDouble() == value.toLong().toDouble()) null
-                else "Parameter '${spec.name}' must be an integer, got $value"
+            is Number ->
+                if (value.toDouble() == value.toLong().toDouble()) {
+                    null
+                } else {
+                    "Parameter '${spec.name}' must be an integer, got $value"
+                }
             else -> "Parameter '${spec.name}' must be an integer"
         }
-        ParamType.STRING -> if (value is String) null
-            else "Parameter '${spec.name}' must be a string"
-        ParamType.BOOLEAN -> if (value is Boolean) null
-            else "Parameter '${spec.name}' must be a boolean"
-        ParamType.LIST_OF_STRING -> when {
+
+    private fun stringListTypeError(
+        spec: FieldSpec,
+        value: Any,
+    ): String? =
+        when {
             value !is List<*> -> "Parameter '${spec.name}' must be a list of strings"
             value.any { it !is String } -> "Parameter '${spec.name}' contains non-string elements"
             else -> null
         }
-    }
+
+    private fun mismatch(
+        spec: FieldSpec,
+        valid: Boolean,
+        expected: String,
+        actual: String? = null,
+    ): String? =
+        if (valid) {
+            null
+        } else {
+            val suffix = actual?.let { ", got $it" }.orEmpty()
+            "Parameter '${spec.name}' must be $expected$suffix"
+        }
 }

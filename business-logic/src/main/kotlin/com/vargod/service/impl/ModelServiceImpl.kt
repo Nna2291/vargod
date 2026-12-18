@@ -10,7 +10,6 @@ import java.util.UUID
 class ModelServiceImpl(
     private val modelRepository: ModelTemplateRepository,
 ) : ModelService {
-
     private val log = LoggerFactory.getLogger(ModelServiceImpl::class.java)
 
     override fun listAll(): List<ModelTemplate> {

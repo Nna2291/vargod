@@ -1,0 +1,339 @@
+LR2 PostgreSQL connection saturation
+Configuration: max_connections=20; test-db CPU limit=0.5; 48 concurrent pg_sleep(8) sessions.
+Load runner exit status: 0
+
+--- Client results ---
+--- /tmp/lr2-overload-1.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-10.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-11.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-12.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-13.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-14.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-15.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-16.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-17.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-18.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-19.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-2.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-20.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-21.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-22.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-23.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-24.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-25.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-26.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-27.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-28.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-29.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-3.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-30.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-31.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-32.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-33.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-34.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-35.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-36.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-37.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-38.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-39.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-4.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-40.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-41.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-42.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-43.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-44.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-45.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-46.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-47.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-48.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-5.log ---
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  sorry, too many clients already
+--- /tmp/lr2-overload-6.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-7.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-8.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+--- /tmp/lr2-overload-9.log ---
+ pg_sleep 
+----------
+ 
+(1 row)
+
+
+--- PostgreSQL server log ---
+test-db-1  | 
+test-db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+test-db-1  | 
+test-db-1  | 2026-11-27 09:10:40.984 UTC [1] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+test-db-1  | 2026-11-27 09:10:40.984 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+test-db-1  | 2026-11-27 09:10:40.984 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+test-db-1  | 2026-11-27 09:10:40.986 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+test-db-1  | 2026-11-27 09:10:40.989 UTC [29] LOG:  database system was shut down at 2026-11-27 09:10:40 UTC
+test-db-1  | 2026-11-27 09:10:40.993 UTC [1] LOG:  database system is ready to accept connections
+test-db-1  | 2026-11-27 09:10:42.950 UTC [38] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:42.951 UTC [38] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=pg_isready
+test-db-1  | 2026-11-27 09:10:42.962 UTC [38] LOG:  disconnection: session time: 0:00:00.011 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:43.838 UTC [95] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:43.838 UTC [96] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:43.835 UTC [94] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.033 UTC [100] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.034 UTC [96] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_7
+test-db-1  | 2026-11-27 09:10:44.034 UTC [94] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_28
+test-db-1  | 2026-11-27 09:10:44.035 UTC [95] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_6
+test-db-1  | 2026-11-27 09:10:44.035 UTC [98] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.036 UTC [100] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_32
+test-db-1  | 2026-11-27 09:10:44.036 UTC [97] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.037 UTC [98] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_20
+test-db-1  | 2026-11-27 09:10:44.038 UTC [97] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_34
+test-db-1  | 2026-11-27 09:10:44.038 UTC [99] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.039 UTC [101] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.040 UTC [99] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_18
+test-db-1  | 2026-11-27 09:10:44.133 UTC [101] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_35
+test-db-1  | 2026-11-27 09:10:44.135 UTC [102] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.135 UTC [103] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.136 UTC [106] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.137 UTC [102] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_29
+test-db-1  | 2026-11-27 09:10:44.137 UTC [103] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_31
+test-db-1  | 2026-11-27 09:10:44.137 UTC [104] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.137 UTC [106] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_36
+test-db-1  | 2026-11-27 09:10:44.138 UTC [105] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.139 UTC [112] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.139 UTC [104] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_27
+test-db-1  | 2026-11-27 09:10:44.139 UTC [105] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_8
+test-db-1  | 2026-11-27 09:10:44.140 UTC [107] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.140 UTC [109] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.140 UTC [113] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.140 UTC [107] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_10
+test-db-1  | 2026-11-27 09:10:44.141 UTC [110] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.141 UTC [113] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_1
+test-db-1  | 2026-11-27 09:10:44.141 UTC [111] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.231 UTC [108] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.233 UTC [108] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_9
+test-db-1  | 2026-11-27 09:10:44.234 UTC [115] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.234 UTC [114] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.234 UTC [114] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.234 UTC [122] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.234 UTC [122] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.235 UTC [115] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_19
+test-db-1  | 2026-11-27 09:10:44.236 UTC [123] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.236 UTC [123] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.237 UTC [112] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.238 UTC [116] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.238 UTC [116] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.240 UTC [120] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.240 UTC [120] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.242 UTC [117] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.242 UTC [117] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.338 UTC [125] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.338 UTC [125] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.338 UTC [126] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.338 UTC [126] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.339 UTC [128] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.339 UTC [128] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.342 UTC [127] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.342 UTC [121] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.342 UTC [127] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.342 UTC [121] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.342 UTC [129] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.342 UTC [129] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.346 UTC [124] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.346 UTC [124] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.347 UTC [118] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.347 UTC [118] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.430 UTC [110] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_23
+test-db-1  | 2026-11-27 09:10:44.437 UTC [109] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_33
+test-db-1  | 2026-11-27 09:10:44.439 UTC [111] LOG:  connection authorized: user=vargod_test database=vargod_test application_name=lr2_overload_26
+test-db-1  | 2026-11-27 09:10:44.439 UTC [130] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.439 UTC [130] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.531 UTC [119] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.531 UTC [119] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.531 UTC [135] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.531 UTC [135] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.534 UTC [137] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.534 UTC [137] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.534 UTC [131] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.534 UTC [134] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.534 UTC [131] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.534 UTC [134] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.534 UTC [132] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.534 UTC [132] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.536 UTC [136] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.536 UTC [136] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.539 UTC [133] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.539 UTC [133] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.540 UTC [138] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.541 UTC [138] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.542 UTC [141] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.542 UTC [141] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.628 UTC [139] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.628 UTC [139] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:44.630 UTC [140] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:44.630 UTC [140] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:45.002 UTC [148] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:45.002 UTC [148] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:47.052 UTC [155] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:47.052 UTC [155] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:49.109 UTC [162] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:49.109 UTC [162] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:51.159 UTC [169] LOG:  connection received: host=[local]
+test-db-1  | 2026-11-27 09:10:51.159 UTC [169] FATAL:  sorry, too many clients already
+test-db-1  | 2026-11-27 09:10:52.637 UTC [94] LOG:  duration: 8200.218 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.638 UTC [104] LOG:  duration: 8198.421 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.638 UTC [103] LOG:  duration: 8203.882 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.638 UTC [94] LOG:  disconnection: session time: 0:00:08.803 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.639 UTC [102] LOG:  duration: 8208.014 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.639 UTC [101] LOG:  duration: 8106.631 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.639 UTC [98] LOG:  duration: 8201.229 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.640 UTC [113] LOG:  duration: 8205.499 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.640 UTC [107] LOG:  duration: 8305.167 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.641 UTC [98] LOG:  disconnection: session time: 0:00:08.606 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.641 UTC [101] LOG:  disconnection: session time: 0:00:08.602 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.642 UTC [107] LOG:  disconnection: session time: 0:00:08.502 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.644 UTC [102] LOG:  disconnection: session time: 0:00:08.509 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.644 UTC [106] LOG:  duration: 8299.268 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.644 UTC [99] LOG:  duration: 8103.421 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.644 UTC [97] LOG:  duration: 8408.550 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.645 UTC [109] LOG:  duration: 8205.946 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.645 UTC [105] LOG:  duration: 8206.410 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.645 UTC [96] LOG:  duration: 8104.386 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.645 UTC [104] LOG:  disconnection: session time: 0:00:08.507 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.645 UTC [113] LOG:  disconnection: session time: 0:00:08.504 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.645 UTC [96] LOG:  disconnection: session time: 0:00:08.807 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.647 UTC [105] LOG:  disconnection: session time: 0:00:08.509 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.647 UTC [97] LOG:  disconnection: session time: 0:00:08.611 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.648 UTC [106] LOG:  disconnection: session time: 0:00:08.512 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.649 UTC [110] LOG:  duration: 8215.637 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.649 UTC [95] LOG:  duration: 8303.767 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.649 UTC [115] LOG:  duration: 8212.292 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.650 UTC [108] LOG:  duration: 8211.080 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.650 UTC [100] LOG:  duration: 8117.925 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.650 UTC [111] LOG:  duration: 8119.759 ms  statement: SELECT pg_sleep(8)
+test-db-1  | 2026-11-27 09:10:52.650 UTC [111] LOG:  disconnection: session time: 0:00:08.509 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.651 UTC [99] LOG:  disconnection: session time: 0:00:08.613 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.651 UTC [108] LOG:  disconnection: session time: 0:00:08.512 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.731 UTC [109] LOG:  disconnection: session time: 0:00:08.591 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.731 UTC [110] LOG:  disconnection: session time: 0:00:08.590 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.732 UTC [100] LOG:  disconnection: session time: 0:00:08.698 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.734 UTC [115] LOG:  disconnection: session time: 0:00:08.501 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.734 UTC [103] LOG:  disconnection: session time: 0:00:08.599 user=vargod_test database=vargod_test host=[local]
+test-db-1  | 2026-11-27 09:10:52.734 UTC [95] LOG:  disconnection: session time: 0:00:08.897 user=vargod_test database=vargod_test host=[local]

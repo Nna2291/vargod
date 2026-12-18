@@ -64,7 +64,6 @@ import javax.sql.DataSource
  */
 @Configuration
 class ServiceConfig {
-
     private val log = LoggerFactory.getLogger(ServiceConfig::class.java)
 
     /** Единая загрузка AppConfig — потом инжектится во все, кому надо. */
@@ -92,11 +91,14 @@ class ServiceConfig {
                 FitzHughNagumoModel(),
                 HodgkinHuxleyModel(),
                 RosenzweigMacArthurModel(),
-            )
+            ),
         )
 
     @Bean
-    fun simulationEngine(modelRegistry: ModelRegistry, config: AppConfig): SimulationEngine {
+    fun simulationEngine(
+        modelRegistry: ModelRegistry,
+        config: AppConfig,
+    ): SimulationEngine {
         log.info("Движок симуляции настроен: maxStep={}", config.simulationMaxStep)
         return OdeSimulationEngine(
             modelRegistry,
@@ -109,17 +111,15 @@ class ServiceConfig {
     @Bean
     fun constraintRuleRegistry(): com.vargod.engine.ConstraintRuleRegistry =
         MapConstraintRuleRegistry(
-            listOf(RangeRule(), SumEqualsValueRule(), SumEqualsFieldRule(), OrderedRule())
+            listOf(RangeRule(), SumEqualsValueRule(), SumEqualsFieldRule(), OrderedRule()),
         )
 
     @Bean
-    fun validationEngine(
-        constraintRuleRegistry: com.vargod.engine.ConstraintRuleRegistry,
-    ): ValidationEngine = RuleValidationEngine(constraintRuleRegistry)
+    fun validationEngine(constraintRuleRegistry: com.vargod.engine.ConstraintRuleRegistry): ValidationEngine =
+        RuleValidationEngine(constraintRuleRegistry)
 
     @Bean
-    fun experimentRepository(dataSource: DataSource): ExperimentRepository =
-        JdbcExperimentRepository(dataSource)
+    fun experimentRepository(dataSource: DataSource): ExperimentRepository = JdbcExperimentRepository(dataSource)
 
     @Bean
     fun modelTemplateRepository(dataSource: DataSource): ModelTemplateRepository =
@@ -144,46 +144,47 @@ class ServiceConfig {
         modelTemplateRepository: ModelTemplateRepository,
         simulationEngine: SimulationEngine,
         validationEngine: ValidationEngine,
-    ): ExperimentService = ExperimentServiceImpl(
-        experimentRepository = experimentRepository,
-        modelRepository = modelTemplateRepository,
-        simulationEngine = simulationEngine,
-        validationEngine = validationEngine,
-    )
+    ): ExperimentService =
+        ExperimentServiceImpl(
+            experimentRepository = experimentRepository,
+            modelRepository = modelTemplateRepository,
+            simulationEngine = simulationEngine,
+            validationEngine = validationEngine,
+        )
 
     @Bean
     fun comparisonService(
         comparisonRepository: ComparisonRepository,
         experimentRepository: ExperimentRepository,
-    ): ComparisonService = ComparisonServiceImpl(
-        comparisonRepository = comparisonRepository,
-        experimentRepository = experimentRepository,
-    )
+    ): ComparisonService =
+        ComparisonServiceImpl(
+            comparisonRepository = comparisonRepository,
+            experimentRepository = experimentRepository,
+        )
 
     @Bean
     fun userService(userRepository: UserRepository): UserService = UserServiceImpl(userRepository)
 
     @Bean
-    fun authService(userRepository: UserRepository, userService: UserService): AuthService =
-        AuthServiceImpl(userRepository = userRepository, userService = userService)
+    fun authService(
+        userRepository: UserRepository,
+        userService: UserService,
+    ): AuthService = AuthServiceImpl(userRepository = userRepository, userService = userService)
 
     // --- P3a admin -------------------------------------------------------
 
     @Bean
-    fun validatorRepository(dataSource: DataSource): ValidatorRepository =
-        JdbcValidatorRepository(dataSource)
+    fun validatorRepository(dataSource: DataSource): ValidatorRepository = JdbcValidatorRepository(dataSource)
 
     @Bean
-    fun auditLogRepository(dataSource: DataSource): AuditLogRepository =
-        JdbcAuditLogRepository(dataSource)
+    fun auditLogRepository(dataSource: DataSource): AuditLogRepository = JdbcAuditLogRepository(dataSource)
 
     @Bean
     fun auditLogService(auditLogRepository: AuditLogRepository): AuditLogService =
         AuditLogServiceImpl(auditLogRepository)
 
     @Bean
-    fun adminUserService(userService: UserService): AdminUserService =
-        AdminUserServiceImpl(userService)
+    fun adminUserService(userService: UserService): AdminUserService = AdminUserServiceImpl(userService)
 
     @Bean
     fun validatorAdminService(

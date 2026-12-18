@@ -6,8 +6,13 @@ import java.util.UUID
 
 class RunSimulationCommand : Command {
     override fun name(): String = "run"
+
     override fun help(): String = "run <id>                      — run simulation for a PENDING experiment"
-    override fun execute(args: List<String>, ctx: CommandContext) {
+
+    override fun execute(
+        args: List<String>,
+        ctx: CommandContext,
+    ) {
         require(args.isNotEmpty()) { "Usage: run <id>" }
         val id = UUID.fromString(args.first())
         val result = ctx.experimentService.runSimulation(id)

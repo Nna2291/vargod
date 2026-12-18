@@ -27,46 +27,64 @@ object ValidatorMother {
 
 object ModelTemplateMother {
     /** Логистический рост с типовыми валидаторами: P > 0, r > 0, K > 0. */
-    fun logistic(id: UUID = UUID.randomUUID()): ModelTemplate = aModelTemplate()
-        .withId(id)
-        .withCode("LOGISTIC")
-        .named("Логистический рост")
-        .withValidators(ValidatorMother.positive("P"), ValidatorMother.positive("r"), ValidatorMother.positive("K"))
-        .build()
+    fun logistic(id: UUID = UUID.randomUUID()): ModelTemplate =
+        aModelTemplate()
+            .withId(id)
+            .withCode("LOGISTIC")
+            .named("Логистический рост")
+            .withValidators(ValidatorMother.positive("P"), ValidatorMother.positive("r"), ValidatorMother.positive("K"))
+            .build()
 }
 
 object ParameterSetMother {
     /** P0 = 10, r = 0.5, K = 100 на отрезке [0; 10] с шагом 1. */
-    fun logistic(): ParameterSet = aParameterSet()
-        .withValues("P" to 10.0, "r" to 0.5, "K" to 100.0)
-        .withTimeRange(0.0, 10.0)
-        .withStep(1.0)
-        .build()
+    fun logistic(): ParameterSet =
+        aParameterSet()
+            .withValues("P" to 10.0, "r" to 0.5, "K" to 100.0)
+            .withTimeRange(0.0, 10.0)
+            .withStep(1.0)
+            .build()
 }
 
 object ExperimentMother {
-    fun pendingLogistic(owner: UUID, modelId: UUID): Experiment =
-        anExperiment().ownedBy(owner).forModel(modelId).pending().withParameterSet(ParameterSetMother.logistic()).build()
+    fun pendingLogistic(
+        owner: UUID,
+        modelId: UUID,
+    ): Experiment =
+        anExperiment()
+            .ownedBy(
+                owner,
+            ).forModel(modelId)
+            .pending()
+            .withParameterSet(ParameterSetMother.logistic())
+            .build()
 
     fun completed(owner: UUID = UUID.randomUUID()): Experiment =
         anExperiment().ownedBy(owner).completed(aSimulationResult().build()).build()
 
     fun privateOf(owner: UUID): Experiment = anExperiment().ownedBy(owner).asPrivate().build()
 
-    fun publicOf(owner: UUID): Experiment = anExperiment().ownedBy(owner).asPublic().completed().build()
+    fun publicOf(owner: UUID): Experiment =
+        anExperiment()
+            .ownedBy(owner)
+            .asPublic()
+            .completed()
+            .build()
 }
 
 object CreateExperimentRequestMother {
     /** Корректный запрос для логистической модели. */
-    fun validLogistic(modelId: UUID): CreateExperimentRequest = aCreateExperimentRequest()
-        .named("Логистический рост: базовый сценарий")
-        .forModel(modelId)
-        .withParameters("P" to 10.0, "r" to 0.5, "K" to 100.0)
-        .build()
+    fun validLogistic(modelId: UUID): CreateExperimentRequest =
+        aCreateExperimentRequest()
+            .named("Логистический рост: базовый сценарий")
+            .forModel(modelId)
+            .withParameters("P" to 10.0, "r" to 0.5, "K" to 100.0)
+            .build()
 
     /** Отрицательная начальная популяция — нарушает валидатор P > 0. */
-    fun negativePopulation(modelId: UUID): CreateExperimentRequest = aCreateExperimentRequest()
-        .forModel(modelId)
-        .withParameters("P" to -5.0, "r" to 0.5, "K" to 100.0)
-        .build()
+    fun negativePopulation(modelId: UUID): CreateExperimentRequest =
+        aCreateExperimentRequest()
+            .forModel(modelId)
+            .withParameters("P" to -5.0, "r" to 0.5, "K" to 100.0)
+            .build()
 }

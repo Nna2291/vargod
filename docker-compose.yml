@@ -38,6 +38,7 @@ services:
     tty: true
 
   api:
+    image: vargod-api:local
     build:
       context: .
       dockerfile: api/Dockerfile
@@ -53,10 +54,160 @@ services:
       VARGOD_ADMIN_EMAIL: ${VARGOD_ADMIN_EMAIL:-}
       VARGOD_ADMIN_PASSWORD: ${VARGOD_ADMIN_PASSWORD:-}
       VARGOD_CORS_ALLOWED_ORIGINS: ${VARGOD_CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8081}
+      VARGOD_LOG_LEVEL: ${VARGOD_LOG_LEVEL:-INFO}
+      VARGOD_TRACING_ENABLED: ${VARGOD_TRACING_ENABLED:-false}
+      VARGOD_TRACING_SAMPLE_PROBABILITY: ${VARGOD_TRACING_SAMPLE_PROBABILITY:-1.0}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318/v1/traces}
+      VARGOD_GEOLOCATION_BASE_URL: ${VARGOD_GEOLOCATION_BASE_URL:-http://geolocation-mock:8080}
     volumes:
       - ./logs:/app/logs
     ports:
       - "8080:8080"
+    cpus: 2.0
+    mem_limit: 1g
+
+  geolocation-mock:
+    image: vargod-geolocation-mock:1.0
+    build:
+      context: ./tests/geolocation-mock
+    command: ["--no-request-journal"]
+    ports:
+      - "8088:8080"
+    cpus: 0.5
+    mem_limit: 256m
+
+  test-runner:
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    profiles: ["test"]
+    depends_on:
+      test-db:
+        condition: service_healthy
+    environment:
+      TEST_DB_URL: jdbc:postgresql://test-db:5432/vargod_test
+      TEST_DB_USER: vargod_test
+      TEST_DB_PASSWORD: vargod_test_only
+    volumes:
+      - ./test-artifacts:/workspace/test-artifacts
+      - test-gradle-cache:/root/.gradle
+
+  test-db:
+    image: postgres:16-alpine
+    command:
+      - postgres
+      - -c
+      - max_connections=20
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+      - -c
+      - log_min_duration_statement=0
+    environment:
+      POSTGRES_DB: vargod_test
+      POSTGRES_USER: vargod_test
+      POSTGRES_PASSWORD: vargod_test_only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vargod_test -d vargod_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    profiles: ["test"]
+    cpus: 0.5
+    mem_limit: 512m
+
+  e2e-runner:
+    build:
+      context: .
+      dockerfile: tests/e2e.Dockerfile
+    environment:
+      VARGOD_BASE_URL: http://api:8080
+      E2E_PASSWORD: ${E2E_PASSWORD:-e2e-test-password-123}
+      E2E_DB_HOST: db
+      E2E_DB_NAME: ${POSTGRES_DB:-vargod}
+      E2E_DB_USER: ${POSTGRES_USER:-vargod}
+      E2E_DB_PASSWORD: ${POSTGRES_PASSWORD:-vargod}
+    profiles: ["test"]
+
+  bdd-runner:
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      test-db:
+        condition: service_healthy
+    environment:
+      TEST_DB_URL: jdbc:postgresql://test-db:5432/vargod_test
+      TEST_DB_USER: vargod_test
+      TEST_DB_PASSWORD: vargod_test_only
+      APP_DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-vargod}
+      APP_DB_USER: ${POSTGRES_USER:-vargod}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:-vargod}
+      VARGOD_BASE_URL: http://api:8080
+      CUCUMBER_TAGS: "@e2e"
+      E2E_PASSWORD: ${E2E_PASSWORD:-}
+    volumes:
+      - ./test-artifacts:/workspace/test-artifacts
+      - test-gradle-cache:/root/.gradle
+    command: ["./tests/run-bdd.sh"]
+    profiles: ["test"]
+
+  json-benchmark:
+    build:
+      context: .
+      dockerfile: benchmarks/Dockerfile
+    environment:
+      OUT_DIR: /results
+      ITERATIONS: ${BENCH_ITERATIONS:-1000}
+      WARMUP: ${BENCH_WARMUP:-200}
+    volumes:
+      - ./benchmark-results:/results
+    cpus: 1.0
+    mem_limit: 512m
+    profiles: ["benchmark"]
+
+  k6:
+    image: grafana/k6:0.54.0
+    depends_on:
+      - api
+    environment:
+      BASE_URL: ${BASE_URL:-http://api:8080}
+      TEST_EMAIL: ${TEST_EMAIL:-load-test@example.test}
+      TEST_PASSWORD: ${TEST_PASSWORD:-load-test-password}
+      MODE: ${LOAD_MODE:-smoke}
+      VUS: ${LOAD_VUS:-20}
+      DURATION: ${LOAD_DURATION:-30m}
+      ERROR_RATE: ${ERROR_RATE:-0.1}
+      RATE: ${LOAD_RATE:-50}
+      MAX_VUS: ${MAX_VUS:-520}
+      PREALLOCATED_VUS: ${PREALLOCATED_VUS:-0}
+      CAPACITY_RATES: ${CAPACITY_RATES:-25,50,75,100,125,150,175,200}
+      CAPACITY_STEP: ${CAPACITY_STEP:-30s}
+      START_RATE: ${START_RATE:-25}
+      RECOVERY_RATE: ${RECOVERY_RATE:-200}
+      RECOVERY_RAMP_DURATION: ${RECOVERY_RAMP_DURATION:-5s}
+      RECOVERY_DURATION: ${RECOVERY_DURATION:-}
+    volumes:
+      - ./load/k6:/scripts:ro
+      - ./load-results:/results
+    command: ["run", "--summary-trend-stats=avg,min,med,max,p(90),p(95),p(99)", "--summary-export=/results/${LOAD_RESULT_NAME:-k6-summary}.json", "/scripts/scenarios.js"]
+    cpus: ${K6_CPUS:-1.0}
+    profiles: ["load"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    profiles: ["observability"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+    cpus: 1.0
+    mem_limit: 768m
 
   frontend:
     build:
@@ -68,3 +219,4 @@ services:
 
 volumes:
   vargod-db:
+  test-gradle-cache:

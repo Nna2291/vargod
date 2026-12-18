@@ -31,16 +31,19 @@ class ExperimentServiceImpl(
      */
     private val clock: Clock = Clock.systemUTC(),
 ) : ExperimentService {
-
     private val log = LoggerFactory.getLogger(ExperimentServiceImpl::class.java)
 
-    override fun create(req: CreateExperimentRequest, userId: UUID): Experiment {
+    override fun create(
+        req: CreateExperimentRequest,
+        userId: UUID,
+    ): Experiment {
         log.info("Создание эксперимента '{}' (модель {}) пользователем {}", req.name, req.modelTemplateId, userId)
         require(req.tEnd > req.tStart) { "tEnd (${req.tEnd}) must be greater than tStart (${req.tStart})" }
         require(req.step > 0.0) { "step must be positive, got ${req.step}" }
 
-        val model = modelRepository.findById(req.modelTemplateId)
-            ?: throw NotFoundException("ModelTemplate", req.modelTemplateId)
+        val model =
+            modelRepository.findById(req.modelTemplateId)
+                ?: throw NotFoundException("ModelTemplate", req.modelTemplateId)
 
         val parameterValues: Map<String, Any> = req.parameters
         val results = validationEngine.validate(parameterValues, model.validators)
@@ -49,28 +52,30 @@ class ExperimentServiceImpl(
             throw ValidationException(results)
         }
 
-        val parameterSet = ParameterSet(
-            id = UUID.randomUUID(),
-            values = req.parameters,
-            tStart = req.tStart,
-            tEnd = req.tEnd,
-            step = req.step,
-        )
-        val experiment = Experiment(
-            id = UUID.randomUUID(),
-            name = req.name,
-            status = ExperimentStatus.PENDING,
-            isPublic = false,
-            userId = userId,
-            modelTemplateId = model.id,
-            parameterSet = parameterSet,
-            result = null,
-            createdAt = Instant.now(clock),
-            // Snapshot валидаторов на момент создания (P2). Если admin позже
-            // отредактирует или удалит валидатор — этот эксперимент сохранит
-            // тот набор правил, которому соответствуют его параметры.
-            validatorSnapshot = model.validators,
-        )
+        val parameterSet =
+            ParameterSet(
+                id = UUID.randomUUID(),
+                values = req.parameters,
+                tStart = req.tStart,
+                tEnd = req.tEnd,
+                step = req.step,
+            )
+        val experiment =
+            Experiment(
+                id = UUID.randomUUID(),
+                name = req.name,
+                status = ExperimentStatus.PENDING,
+                isPublic = false,
+                userId = userId,
+                modelTemplateId = model.id,
+                parameterSet = parameterSet,
+                result = null,
+                createdAt = Instant.now(clock),
+                // Snapshot валидаторов на момент создания (P2). Если admin позже
+                // отредактирует или удалит валидатор — этот эксперимент сохранит
+                // тот набор правил, которому соответствуют его параметры.
+                validatorSnapshot = model.validators,
+            )
         val saved = experimentRepository.save(experiment)
         log.info("Эксперимент {} создан", saved.id)
         return saved
@@ -96,20 +101,22 @@ class ExperimentServiceImpl(
         val experiment = getById(experimentId)
         if (experiment.status != ExperimentStatus.PENDING) {
             throw IllegalExperimentStateException(
-                "Cannot run simulation for experiment ${experiment.id} in state ${experiment.status}"
+                "Cannot run simulation for experiment ${experiment.id} in state ${experiment.status}",
             )
         }
-        val params = experiment.parameterSet
-            ?: throw IllegalExperimentStateException("Experiment ${experiment.id} has no parameter set")
-        val model = modelRepository.findById(experiment.modelTemplateId)
-            ?: throw NotFoundException("ModelTemplate", experiment.modelTemplateId)
+        val params =
+            experiment.parameterSet
+                ?: throw IllegalExperimentStateException("Experiment ${experiment.id} has no parameter set")
+        val model =
+            modelRepository.findById(experiment.modelTemplateId)
+                ?: throw NotFoundException("ModelTemplate", experiment.modelTemplateId)
 
         experimentRepository.save(experiment.copy(status = ExperimentStatus.RUNNING))
 
         return try {
             val result = simulationEngine.solve(model, params)
             experimentRepository.save(
-                experiment.copy(status = ExperimentStatus.COMPLETED, result = result)
+                experiment.copy(status = ExperimentStatus.COMPLETED, result = result),
             )
             log.info("Симуляция эксперимента {} завершена успешно", experimentId)
             result
@@ -120,7 +127,10 @@ class ExperimentServiceImpl(
         }
     }
 
-    override fun publish(id: UUID, userId: UUID): Experiment {
+    override fun publish(
+        id: UUID,
+        userId: UUID,
+    ): Experiment {
         log.info("Публикация эксперимента {} пользователем {}", id, userId)
         val experiment = getById(id)
         if (experiment.userId != userId) {
@@ -130,7 +140,10 @@ class ExperimentServiceImpl(
         return experimentRepository.save(experiment.copy(isPublic = true))
     }
 
-    override fun unpublish(id: UUID, userId: UUID): Experiment {
+    override fun unpublish(
+        id: UUID,
+        userId: UUID,
+    ): Experiment {
         log.info("Снятие публичности эксперимента {} пользователем {}", id, userId)
         val experiment = getById(id)
         if (experiment.userId != userId) {

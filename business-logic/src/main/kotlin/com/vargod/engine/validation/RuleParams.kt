@@ -8,6 +8,9 @@ internal fun fieldsOf(params: Map<String, Any>): List<String> {
     }
 }
 
-internal fun numberOf(value: Any?, name: String): Double =
+internal fun numberOf(
+    value: Any?,
+    name: String,
+): Double =
     (value as? Number)?.toDouble()
         ?: throw IllegalArgumentException("Value '$name' must be a number, got $value")

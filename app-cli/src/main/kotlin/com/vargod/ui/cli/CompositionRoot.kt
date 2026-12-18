@@ -74,7 +74,6 @@ class CompositionRoot(
     private val config: AppConfig,
     private val console: Console = SystemConsole(),
 ) {
-
     private val log = LoggerFactory.getLogger(CompositionRoot::class.java)
 
     fun bootstrap(): Pair<MainLoop, Console> {
@@ -85,27 +84,30 @@ class CompositionRoot(
         DataSeeder(dataSource).seedIfEmpty()
         log.info("Хранилище данных готово")
 
-        val modelRegistry: ModelRegistry = MapModelRegistry(
-            listOf(
-                SirModel(),
-                LotkaVolterraModel(),
-                LogisticGrowthModel(),
-                SeirdModel(),
-                FitzHughNagumoModel(),
-                HodgkinHuxleyModel(),
-                RosenzweigMacArthurModel(),
+        val modelRegistry: ModelRegistry =
+            MapModelRegistry(
+                listOf(
+                    SirModel(),
+                    LotkaVolterraModel(),
+                    LogisticGrowthModel(),
+                    SeirdModel(),
+                    FitzHughNagumoModel(),
+                    HodgkinHuxleyModel(),
+                    RosenzweigMacArthurModel(),
+                ),
             )
-        )
-        val constraintRegistry = MapConstraintRuleRegistry(
-            listOf(RangeRule(), SumEqualsValueRule(), SumEqualsFieldRule(), OrderedRule())
-        )
+        val constraintRegistry =
+            MapConstraintRuleRegistry(
+                listOf(RangeRule(), SumEqualsValueRule(), SumEqualsFieldRule(), OrderedRule()),
+            )
         // Ключевой параметр бизнес-логики (макс. шаг ОДУ-решателя) берётся из конфигурации.
-        val simulationEngine = OdeSimulationEngine(
-            modelRegistry,
-            absoluteTolerance = config.simulationAbsoluteTolerance,
-            relativeTolerance = config.simulationRelativeTolerance,
-            maxStep = config.simulationMaxStep,
-        )
+        val simulationEngine =
+            OdeSimulationEngine(
+                modelRegistry,
+                absoluteTolerance = config.simulationAbsoluteTolerance,
+                relativeTolerance = config.simulationRelativeTolerance,
+                maxStep = config.simulationMaxStep,
+            )
         val validationEngine = RuleValidationEngine(constraintRegistry)
         log.info("Движок симуляции настроен: maxStep={}", config.simulationMaxStep)
 
@@ -115,16 +117,18 @@ class CompositionRoot(
         val userRepo = JdbcUserRepository(dataSource)
 
         val modelService: ModelService = ModelServiceImpl(modelTemplateRepo)
-        val experimentService: ExperimentService = ExperimentServiceImpl(
-            experimentRepository = experimentRepo,
-            modelRepository = modelTemplateRepo,
-            simulationEngine = simulationEngine,
-            validationEngine = validationEngine,
-        )
-        val comparisonService: ComparisonService = ComparisonServiceImpl(
-            comparisonRepository = comparisonRepo,
-            experimentRepository = experimentRepo,
-        )
+        val experimentService: ExperimentService =
+            ExperimentServiceImpl(
+                experimentRepository = experimentRepo,
+                modelRepository = modelTemplateRepo,
+                simulationEngine = simulationEngine,
+                validationEngine = validationEngine,
+            )
+        val comparisonService: ComparisonService =
+            ComparisonServiceImpl(
+                comparisonRepository = comparisonRepo,
+                experimentRepository = experimentRepo,
+            )
         val userService: UserService = UserServiceImpl(userRepo)
         val authService: AuthService = AuthServiceImpl(userRepo, userService)
 
@@ -134,42 +138,44 @@ class CompositionRoot(
         val comparisonFormatter = ComparisonFormatter()
 
         val session = Session()
-        val ctx = CommandContext(
-            session = session,
-            console = console,
-            modelService = modelService,
-            experimentService = experimentService,
-            comparisonService = comparisonService,
-            authService = authService,
-            userService = userService,
-            modelRegistry = modelRegistry,
-            modelFormatter = modelFormatter,
-            experimentFormatter = experimentFormatter,
-            simulationFormatter = simulationFormatter,
-            comparisonFormatter = comparisonFormatter,
-        )
+        val ctx =
+            CommandContext(
+                session = session,
+                console = console,
+                modelService = modelService,
+                experimentService = experimentService,
+                comparisonService = comparisonService,
+                authService = authService,
+                userService = userService,
+                modelRegistry = modelRegistry,
+                modelFormatter = modelFormatter,
+                experimentFormatter = experimentFormatter,
+                simulationFormatter = simulationFormatter,
+                comparisonFormatter = comparisonFormatter,
+            )
 
         lateinit var router: CommandRouter
         val helpCommand = HelpCommand { router.commands() }
-        val commands: List<Command> = listOf(
-            ListModelsCommand(),
-            ShowModelCommand(),
-            ListPublicExperimentsCommand(),
-            ShowExperimentCommand(),
-            CreateExperimentCommand(),
-            RunSimulationCommand(),
-            ListMyExperimentsCommand(),
-            PublishExperimentCommand(),
-            CreateComparisonCommand(),
-            ListMyComparisonsCommand(),
-            ShowComparisonCommand(),
-            LoginCommand(),
-            RegisterCommand(),
-            GuestCommand(),
-            WhoamiCommand(),
-            helpCommand,
-            QuitCommand(),
-        )
+        val commands: List<Command> =
+            listOf(
+                ListModelsCommand(),
+                ShowModelCommand(),
+                ListPublicExperimentsCommand(),
+                ShowExperimentCommand(),
+                CreateExperimentCommand(),
+                RunSimulationCommand(),
+                ListMyExperimentsCommand(),
+                PublishExperimentCommand(),
+                CreateComparisonCommand(),
+                ListMyComparisonsCommand(),
+                ShowComparisonCommand(),
+                LoginCommand(),
+                RegisterCommand(),
+                GuestCommand(),
+                WhoamiCommand(),
+                helpCommand,
+                QuitCommand(),
+            )
         router = CommandRouter(commands)
         log.info("Сборка приложения завершена: зарегистрировано {} команд", commands.size)
 

@@ -4,10 +4,16 @@ import com.vargod.engine.OdeModel
 
 class LotkaVolterraModel : OdeModel {
     override fun code(): String = CODE
+
     override fun variables(): List<String> = listOf("x", "y")
+
     override fun parameters(): List<String> = listOf("alpha", "beta", "gamma", "delta")
 
-    override fun derivatives(state: DoubleArray, params: Map<String, Double>, t: Double): DoubleArray {
+    override fun derivatives(
+        state: DoubleArray,
+        params: Map<String, Double>,
+        t: Double,
+    ): DoubleArray {
         require(state.size == 2) { "Lotka-Volterra expects 2 state variables [x, y], got ${state.size}" }
         val x = state[0]
         val y = state[1]
@@ -20,8 +26,10 @@ class LotkaVolterraModel : OdeModel {
         return doubleArrayOf(dx, dy)
     }
 
-    private fun requireParam(params: Map<String, Double>, name: String): Double =
-        params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for Lotka-Volterra")
+    private fun requireParam(
+        params: Map<String, Double>,
+        name: String,
+    ): Double = params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for Lotka-Volterra")
 
     companion object {
         const val CODE = "LOTKA_VOLTERRA"

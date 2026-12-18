@@ -29,7 +29,6 @@ class AuditLogServiceImpl(
     /** Источник времени для createdAt записи журнала (внедряется ради детерминированных тестов). */
     private val clock: Clock = Clock.systemUTC(),
 ) : AuditLogService {
-
     private val log = LoggerFactory.getLogger(AuditLogServiceImpl::class.java)
 
     override fun log(
@@ -40,27 +39,28 @@ class AuditLogServiceImpl(
         payload: Map<String, Any?>?,
     ): AuditEntry {
         val payloadJson = payload?.let { encodePayload(it) }
-        val entry = AuditEntry(
-            id = UUID.randomUUID(),
-            userId = actor?.id,
-            // Снимок email на момент действия — переживёт удаление пользователя.
-            userEmail = actor?.email,
-            action = action,
-            targetType = targetType,
-            targetId = targetId,
-            payload = payloadJson,
-            createdAt = Instant.now(clock),
-        )
+        val entry =
+            AuditEntry(
+                id = UUID.randomUUID(),
+                userId = actor?.id,
+                // Снимок email на момент действия — переживёт удаление пользователя.
+                userEmail = actor?.email,
+                action = action,
+                targetType = targetType,
+                targetId = targetId,
+                payload = payloadJson,
+                createdAt = Instant.now(clock),
+            )
         return auditLogRepository.save(entry)
     }
 
-    override fun find(filter: AuditLogFilter): List<AuditEntry> =
-        auditLogRepository.find(filter)
+    override fun find(filter: AuditLogFilter): List<AuditEntry> = auditLogRepository.find(filter)
 
-    private fun encodePayload(payload: Map<String, Any?>): String? = try {
-        mapper.writeValueAsString(payload)
-    } catch (e: Exception) {
-        log.warn("Не удалось сериализовать payload аудита: {}", e.message)
-        null
-    }
+    private fun encodePayload(payload: Map<String, Any?>): String? =
+        try {
+            mapper.writeValueAsString(payload)
+        } catch (e: Exception) {
+            log.warn("Не удалось сериализовать payload аудита: {}", e.message)
+            null
+        }
 }

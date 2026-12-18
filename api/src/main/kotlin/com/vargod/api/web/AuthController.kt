@@ -30,13 +30,14 @@ class AuthController(
     private val authService: AuthService,
     private val jwtService: JwtService,
 ) {
-
     private val log = LoggerFactory.getLogger(AuthController::class.java)
 
     @Operation(summary = "Регистрация нового пользователя (роль RESEARCHER), возвращает JWT")
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    fun register(@RequestBody req: RegisterRequest): AuthResponse {
+    fun register(
+        @RequestBody req: RegisterRequest,
+    ): AuthResponse {
         val user = authService.register(req.email, req.password)
         val issued = jwtService.issue(user)
         log.info("Регистрация: {}", user.email)
@@ -45,7 +46,9 @@ class AuthController(
 
     @Operation(summary = "Логин по email+паролю, возвращает JWT")
     @PostMapping("/login")
-    fun login(@RequestBody req: LoginRequest): AuthResponse {
+    fun login(
+        @RequestBody req: LoginRequest,
+    ): AuthResponse {
         val user = authService.authenticate(req.email, req.password)
         val issued = jwtService.issue(user)
         return AuthResponse(token = issued.token, user = UserView.of(user))

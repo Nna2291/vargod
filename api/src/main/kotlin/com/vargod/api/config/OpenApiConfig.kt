@@ -20,40 +20,37 @@ import org.springframework.context.annotation.Configuration
  */
 @Configuration
 class OpenApiConfig {
-
     @Bean
-    fun openApi(): OpenAPI = OpenAPI()
-        .info(
-            Info()
-                .title("Vargod API")
-                .description(
-                    "REST API платформы Vargod — вычислительные эксперименты " +
-                        "над биологическими ОДУ-моделями (SIR, Лотка-Вольтерра, " +
-                        "SEIRD, FitzHugh-Nagumo, Hodgkin-Huxley и др.). " +
-                        "Авторизация — JWT HS256 в заголовке `Authorization: Bearer <token>`."
-                )
-                .version("1.0.0")
-                .contact(
-                    Contact()
-                        .name("Vargod (IU7, 2027)")
-                        .email("kosmatymaks@gmail.com")
-                )
-                .license(
-                    License()
-                        .name("MIT")
-                        .url("https://opensource.org/licenses/MIT")
-                )
-        )
-        .addSecurityItem(SecurityRequirement().addList("bearer-auth"))
-        .components(
-            Components()
-                .addSecuritySchemes(
-                    "bearer-auth",
-                    SecurityScheme()
-                        .type(SecurityScheme.Type.HTTP)
-                        .scheme("bearer")
-                        .bearerFormat("JWT")
-                        .description("JWT-токен, выдаваемый /api/auth/login и /api/auth/register"),
-                )
-        )
+    fun openApi(): OpenAPI =
+        OpenAPI()
+            .info(
+                Info()
+                    .title("Vargod API")
+                    .description(
+                        "REST API платформы Vargod — вычислительные эксперименты " +
+                            "над биологическими ОДУ-моделями (SIR, Лотка-Вольтерра, " +
+                            "SEIRD, FitzHugh-Nagumo, Hodgkin-Huxley и др.). " +
+                            "Авторизация — JWT HS256 в заголовке `Authorization: Bearer <token>`.",
+                    ).version("1.0.0")
+                    .contact(
+                        Contact()
+                            .name("Vargod (IU7, 2027)")
+                            .email("kosmatymaks@gmail.com"),
+                    ).license(
+                        License()
+                            .name("MIT")
+                            .url("https://opensource.org/licenses/MIT"),
+                    ),
+            ).addSecurityItem(SecurityRequirement().addList("bearer-auth"))
+            .components(
+                Components()
+                    .addSecuritySchemes(
+                        "bearer-auth",
+                        SecurityScheme()
+                            .type(SecurityScheme.Type.HTTP)
+                            .scheme("bearer")
+                            .bearerFormat("JWT")
+                            .description("JWT-токен, выдаваемый /api/auth/login и /api/auth/register"),
+                    ),
+            )
 }

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - JdbcExperimentRepository — classical style (embedded PostgreSQL)</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>JdbcExperimentRepository — classical style (embedded PostgreSQL)</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.vargod.repository.jdbc.html">com.vargod.repository.jdbc</a> &gt; JdbcExperimentRepositoryTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">14</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1.256s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard error</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">deleteById - removes experiment together with parameters and result()</td>
+<td class="success">0.084s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">deleteById - unknown id is a silent no-op()</td>
+<td class="success">0.071s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllByIds - empty id list gives empty result()</td>
+<td class="success">0.091s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllByIds - returns only the requested experiments()</td>
+<td class="success">0.086s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllByUserId - returns only experiments of that user in creation order()</td>
+<td class="success">0.236s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllByUserId - user without experiments gets empty list()</td>
+<td class="success">0.059s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllPaginated - limit 0 is rejected()</td>
+<td class="success">0.043s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllPaginated - second page of size 2 holds the oldest experiment()</td>
+<td class="success">0.086s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllPublic - no public experiments gives empty list()</td>
+<td class="success">0.128s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findAllPublic - returns public experiments with their results()</td>
+<td class="success">0.115s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findById - restores saved experiment with parameters and validator snapshot()</td>
+<td class="success">0.124s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">findById - unknown id gives null()</td>
+<td class="success">0.035s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">save - name of 256 characters is rejected before touching the database()</td>
+<td class="success">0.049s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">save - second save updates status, stores result and does not duplicate children()</td>
+<td class="success">0.049s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>Nov 26, 2026 9:40:07 PM org.flywaydb.core.FlywayExecutor execute
+INFO: Database: jdbc:postgresql://test-db:5432/vargod_test?adaptiveFetch=false&amp;adaptiveFetchMaximum=-1&amp;adaptiveFetchMinimum=0&amp;allowEncodingChanges=false&amp;ApplicationName=PostgreSQL+JDBC+Driver&amp;assumeMinServerVersion=9.1&amp;autosave=never&amp;binaryTransfer=true&amp;binaryTransferDisable=&amp;binaryTransferEnable=&amp;cancelSignalTimeout=10&amp;channelBinding=prefer&amp;cleanupSavepoints=false&amp;connectTimeout=10&amp;databaseMetadataCacheFields=65536&amp;databaseMetadataCacheFieldsMiB=5&amp;defaultRowFetchSize=0&amp;disableColumnSanitiser=false&amp;escapeSyntaxCallMode=select&amp;groupStartupParameters=false&amp;gssEncMode=allow&amp;gsslib=auto&amp;gssResponseTimeout=5000&amp;hideUnprivilegedObjects=false&amp;hostRecheckSeconds=10&amp;jaasApplicationName=pgjdbc&amp;jaasLogin=true&amp;loadBalanceHosts=false&amp;loginTimeout=0&amp;logServerErrorDetail=true&amp;logUnclosedConnections=false&amp;maxSendBufferSize=8192&amp;preferQueryMode=extended&amp;preparedStatementCacheQueries=256&amp;preparedStatementCacheSizeMiB=5&amp;prepareThreshold=5&amp;quoteReturningIdentifiers=true&amp;readOnly=false&amp;readOnlyMode=transaction&amp;receiveBufferSize=-1&amp;reWriteBatchedInserts=false&amp;sendBufferSize=-1&amp;socketTimeout=0&amp;sslfactory=org.postgresql.ssl.LibPQFactory&amp;sslNegotiation=postgres&amp;sslResponseTimeout=5000&amp;sspiServiceClass=POSTGRES&amp;targetServerType=any&amp;tcpKeepAlive=false&amp;tcpNoDelay=true&amp;unknownLength=2147483647&amp;useSpnego=false&amp;xmlFactoryFactory= (PostgreSQL 16.16)
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbValidate validate
+INFO: Successfully validated 7 migrations (execution time 00:00.033s)
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFO: Current version of schema &quot;public&quot;: 7
+Nov 26, 2026 9:40:08 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFO: Schema &quot;public&quot; is up to date. No migration necessary.
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.10.2</a> at Nov 26, 2026, 9:40:09 PM</p>
+</div>
+</div>
+</body>
+</html>

@@ -8,10 +8,16 @@ import com.vargod.engine.OdeModel
  */
 class FitzHughNagumoModel : OdeModel {
     override fun code(): String = CODE
+
     override fun variables(): List<String> = listOf("V", "w")
+
     override fun parameters(): List<String> = listOf("a", "b", "tau", "Iext")
 
-    override fun derivatives(state: DoubleArray, params: Map<String, Double>, t: Double): DoubleArray {
+    override fun derivatives(
+        state: DoubleArray,
+        params: Map<String, Double>,
+        t: Double,
+    ): DoubleArray {
         require(state.size == 2) { "FitzHugh-Nagumo expects 2 state variables [V, w], got ${state.size}" }
         val v = state[0]
         val w = state[1]
@@ -25,8 +31,10 @@ class FitzHughNagumoModel : OdeModel {
         return doubleArrayOf(dV, dW)
     }
 
-    private fun requireParam(params: Map<String, Double>, name: String): Double =
-        params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for FitzHugh-Nagumo")
+    private fun requireParam(
+        params: Map<String, Double>,
+        name: String,
+    ): Double = params[name] ?: throw IllegalArgumentException("Missing parameter '$name' for FitzHugh-Nagumo")
 
     companion object {
         const val CODE = "FITZHUGH_NAGUMO"

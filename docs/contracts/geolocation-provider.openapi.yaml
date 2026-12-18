@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: ipwho.is IP geolocation API
+  version: "1.0"
+  description: External provider contract consumed by Vargod's geolocation adapter.
+  contact:
+    name: ipwho.is API documentation
+    url: https://ipwhois.io/documentation
+servers:
+  - url: https://ipwho.is
+paths:
+  /{ip}:
+    get:
+      operationId: getIpGeolocation
+      summary: Look up an IP address
+      parameters:
+        - name: ip
+          in: path
+          required: true
+          schema:
+            type: string
+          example: 8.8.8.8
+      responses:
+        "200":
+          description: IP geolocation data
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ip, success]
+                properties:
+                  ip: { type: string }
+                  success: { type: boolean }
+                  city: { type: string, nullable: true }
+                  region: { type: string, nullable: true }
+                  country: { type: string, nullable: true, description: Country name }
+                  country_code: { type: string, nullable: true, description: Two-letter ISO country code }
+                  latitude: { type: number, format: double, nullable: true }
+                  longitude: { type: number, format: double, nullable: true }
+                  timezone:
+                    type: object
+                    nullable: true
+                    properties:
+                      id: { type: string, nullable: true }
+              example:
+                ip: 8.8.8.8
+                success: true
+                city: Mountain View
+                region: California
+                country: United States
+                country_code: US
+                latitude: 37.4056
+                longitude: -122.0775
+                timezone:
+                  id: America/Los_Angeles
+        "4XX":
+          description: Invalid address or provider request limit reached

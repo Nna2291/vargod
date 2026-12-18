@@ -13,56 +13,64 @@ class JdbcComparisonRepository(
     private val dataSource: DataSource,
     private val experimentRepository: ExperimentRepository,
 ) : ComparisonRepository {
-
-    override fun findById(id: UUID): Comparison? = try {
-        dataSource.connection.use { conn ->
-            val row = conn.prepareStatement(SQL_FIND_BY_ID).use { ps ->
-                ps.setObject(1, id)
-                ps.executeQuery().use { rs ->
-                    if (rs.next()) ComparisonRow(
-                        id = rs.readUuid("id"),
-                        name = rs.getString("name"),
-                        userId = rs.readUuid("user_id"),
-                        createdAt = rs.readInstant("created_at"),
-                    ) else null
+    override fun findById(id: UUID): Comparison? =
+        try {
+            dataSource.connection.use { conn ->
+                val row =
+                    conn.prepareStatement(SQL_FIND_BY_ID).use { ps ->
+                        ps.setObject(1, id)
+                        ps.executeQuery().use { rs ->
+                            if (rs.next()) {
+                                ComparisonRow(
+                                    id = rs.readUuid("id"),
+                                    name = rs.getString("name"),
+                                    userId = rs.readUuid("user_id"),
+                                    createdAt = rs.readInstant("created_at"),
+                                )
+                            } else {
+                                null
+                            }
+                        }
+                    }
+                if (row == null) {
+                    null
+                } else {
+                    val orderedIds = loadExperimentIds(conn, listOf(row.id))[row.id] ?: emptyList()
+                    row.assemble(loadExperimentsInOrder(orderedIds))
                 }
             }
-            if (row == null) null
-            else {
-                val orderedIds = loadExperimentIds(conn, listOf(row.id))[row.id] ?: emptyList()
-                row.assemble(loadExperimentsInOrder(orderedIds))
-            }
+        } catch (e: SQLException) {
+            throw PersistenceException("Failed to find comparison id=$id: ${e.message}", e)
         }
-    } catch (e: SQLException) {
-        throw PersistenceException("Failed to find comparison id=$id: ${e.message}", e)
-    }
 
-    override fun findAllByUserId(userId: UUID): List<Comparison> = try {
-        dataSource.connection.use { conn ->
-            val rows = mutableListOf<ComparisonRow>()
-            conn.prepareStatement(SQL_FIND_BY_USER).use { ps ->
-                ps.setObject(1, userId)
-                ps.executeQuery().use { rs ->
-                    while (rs.next()) {
-                        rows += ComparisonRow(
-                            id = rs.readUuid("id"),
-                            name = rs.getString("name"),
-                            userId = rs.readUuid("user_id"),
-                            createdAt = rs.readInstant("created_at"),
-                        )
+    override fun findAllByUserId(userId: UUID): List<Comparison> =
+        try {
+            dataSource.connection.use { conn ->
+                val rows = mutableListOf<ComparisonRow>()
+                conn.prepareStatement(SQL_FIND_BY_USER).use { ps ->
+                    ps.setObject(1, userId)
+                    ps.executeQuery().use { rs ->
+                        while (rs.next()) {
+                            rows +=
+                                ComparisonRow(
+                                    id = rs.readUuid("id"),
+                                    name = rs.getString("name"),
+                                    userId = rs.readUuid("user_id"),
+                                    createdAt = rs.readInstant("created_at"),
+                                )
+                        }
                     }
                 }
+                if (rows.isEmpty()) return@use emptyList()
+                val orderedByComparison = loadExperimentIds(conn, rows.map { it.id })
+                rows.map { row ->
+                    val ids = orderedByComparison[row.id] ?: emptyList()
+                    row.assemble(loadExperimentsInOrder(ids))
+                }
             }
-            if (rows.isEmpty()) return@use emptyList()
-            val orderedByComparison = loadExperimentIds(conn, rows.map { it.id })
-            rows.map { row ->
-                val ids = orderedByComparison[row.id] ?: emptyList()
-                row.assemble(loadExperimentsInOrder(ids))
-            }
+        } catch (e: SQLException) {
+            throw PersistenceException("Failed to list comparisons for user $userId: ${e.message}", e)
         }
-    } catch (e: SQLException) {
-        throw PersistenceException("Failed to list comparisons for user $userId: ${e.message}", e)
-    }
 
     override fun save(comparison: Comparison): Comparison {
         validate(comparison)
@@ -76,7 +84,8 @@ class JdbcComparisonRepository(
                 } catch (e: SQLException) {
                     conn.rollback()
                     throw PersistenceException(
-                        "Failed to save comparison id=${comparison.id}: ${e.message}", e
+                        "Failed to save comparison id=${comparison.id}: ${e.message}",
+                        e,
                     )
                 } finally {
                     conn.autoCommit = true
@@ -100,11 +109,15 @@ class JdbcComparisonRepository(
         }
     }
 
-    private fun upsertComparison(conn: Connection, c: Comparison) {
-        val exists = conn.prepareStatement("SELECT 1 FROM comparisons WHERE id = ?").use { ps ->
-            ps.setObject(1, c.id)
-            ps.executeQuery().use { it.next() }
-        }
+    private fun upsertComparison(
+        conn: Connection,
+        c: Comparison,
+    ) {
+        val exists =
+            conn.prepareStatement("SELECT 1 FROM comparisons WHERE id = ?").use { ps ->
+                ps.setObject(1, c.id)
+                ps.executeQuery().use { it.next() }
+            }
         if (exists) {
             conn.prepareStatement(SQL_UPDATE_COMPARISON).use { ps ->
                 ps.setString(1, c.name)
@@ -115,14 +128,17 @@ class JdbcComparisonRepository(
             conn.prepareStatement(SQL_INSERT_COMPARISON).use { ps ->
                 ps.setObject(1, c.id)
                 ps.setString(2, c.name)
-                ps.setObject(3, OffsetDateTimeUtc(c.createdAt))
+                ps.setObject(3, offsetDateTimeUtc(c.createdAt))
                 ps.setObject(4, c.userId)
                 ps.executeUpdate()
             }
         }
     }
 
-    private fun replaceJunction(conn: Connection, c: Comparison) {
+    private fun replaceJunction(
+        conn: Connection,
+        c: Comparison,
+    ) {
         conn.prepareStatement("DELETE FROM comparison_experiments WHERE comparison_id = ?").use { ps ->
             ps.setObject(1, c.id)
             ps.executeUpdate()
@@ -139,11 +155,15 @@ class JdbcComparisonRepository(
         }
     }
 
-    private fun loadExperimentIds(conn: Connection, comparisonIds: List<UUID>): Map<UUID, List<UUID>> {
+    private fun loadExperimentIds(
+        conn: Connection,
+        comparisonIds: List<UUID>,
+    ): Map<UUID, List<UUID>> {
         if (comparisonIds.isEmpty()) return emptyMap()
         val placeholders = comparisonIds.joinToString(",") { "?" }
-        val sql = "SELECT comparison_id, experiment_id, position FROM comparison_experiments " +
-            "WHERE comparison_id IN ($placeholders) ORDER BY comparison_id, position"
+        val sql =
+            "SELECT comparison_id, experiment_id, position FROM comparison_experiments " +
+                "WHERE comparison_id IN ($placeholders) ORDER BY comparison_id, position"
         val out = mutableMapOf<UUID, MutableList<UUID>>()
         conn.prepareStatement(sql).use { ps ->
             comparisonIds.forEachIndexed { i, uuid -> ps.setObject(i + 1, uuid) }
@@ -158,10 +178,13 @@ class JdbcComparisonRepository(
     }
 
     private fun loadExperimentsInOrder(ids: List<UUID>) =
-        if (ids.isEmpty()) emptyList()
-        else experimentRepository.findAllByIds(ids).let { fetched ->
-            val byId = fetched.associateBy { it.id }
-            ids.mapNotNull { byId[it] }
+        if (ids.isEmpty()) {
+            emptyList()
+        } else {
+            experimentRepository.findAllByIds(ids).let { fetched ->
+                val byId = fetched.associateBy { it.id }
+                ids.mapNotNull { byId[it] }
+            }
         }
 
     private data class ComparisonRow(
@@ -170,9 +193,14 @@ class JdbcComparisonRepository(
         val userId: UUID,
         val createdAt: java.time.Instant,
     ) {
-        fun assemble(experiments: List<com.vargod.domain.Experiment>) = Comparison(
-            id = id, name = name, userId = userId, experiments = experiments, createdAt = createdAt,
-        )
+        fun assemble(experiments: List<com.vargod.domain.Experiment>) =
+            Comparison(
+                id = id,
+                name = name,
+                userId = userId,
+                experiments = experiments,
+                createdAt = createdAt,
+            )
     }
 
     companion object {

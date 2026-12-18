@@ -125,11 +125,13 @@ VARGOD_ADMIN_PASSWORD=change-me
 ### Запуск тестов
 
 ```bash
-./scripts/run-tests.sh          # юнит-тесты + покрытие (строки/ветвления) + отчёт Allure
+./scripts/run-lr2-tests.sh   # тесты в контейнере + одноразовый PostgreSQL 16
+./scripts/run-tests.sh          # локально; embedded PostgreSQL требует подходящий бинарник
 ./gradlew unitTests             # то же самое напрямую через Gradle
 ```
 
-JUnit 5 + MockK + AssertJ. Тесты репозиториев идут на embedded PostgreSQL 16 (Docker не нужен).
+JUnit 5 + MockK + AssertJ. Тесты репозиториев используют embedded PostgreSQL 16 локально
+или отдельный PostgreSQL 16 через Compose. Контейнерный запуск рекомендуется для ARM64 и CI.
 Режимы (случайный порядок, офлайн, число процессов/потоков, фильтр по тегам) и описание
 тестов — [docs/lab-reports/tiopo-lab1.md](docs/lab-reports/tiopo-lab1.md).
 
@@ -159,7 +161,7 @@ Dev-сервер Vite на http://localhost:5173 проксирует API на h
 
 ## Status
 
-Академический проект (МГТУ им. Н. Э. Баумана, кафедра ИУ7, курс «Проектирование программного обеспечения», 2026/2027). **Не production-ready.** Развивается итеративно по этапам P0–P7; история и обоснования решений — в [docs/lab-reports/lab2-lab7.md](docs/lab-reports/lab2-lab7.md) и [CHANGELOG.md](CHANGELOG.md).
+Академический проект (МГТУ им. Н. Э. Баумана, кафедра ИУ7, курс «Проектирование программного обеспечения», 2026/2027). **Не production-ready.** Развивается итеративно по этапам P0–P7; отчёты ЛР2–5 — в [docs/lab-reports](docs/lab-reports/), история проекта — в [архиве](docs/lab-reports/lab2-lab7.md) и [CHANGELOG.md](CHANGELOG.md).
 
 Известные ограничения (см. [docs/security.md](docs/security.md)):
 

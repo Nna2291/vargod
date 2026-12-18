@@ -19,8 +19,9 @@ import java.util.UUID
 @RestController
 @RequestMapping("/api/comparisons")
 @Tag(name = "Comparisons", description = "Сравнение экспериментов на одних осях")
-class ComparisonController(private val comparisonService: ComparisonService) {
-
+class ComparisonController(
+    private val comparisonService: ComparisonService,
+) {
     private val log = LoggerFactory.getLogger(ComparisonController::class.java)
 
     @Operation(summary = "Список сравнений текущего пользователя")
@@ -29,7 +30,9 @@ class ComparisonController(private val comparisonService: ComparisonService) {
 
     @Operation(summary = "Получить сравнение по ID")
     @GetMapping("/{id}")
-    fun get(@PathVariable id: UUID): Comparison = comparisonService.getById(id)
+    fun get(
+        @PathVariable id: UUID,
+    ): Comparison = comparisonService.getById(id)
 
     @Operation(summary = "Создать сравнение из набора experimentIds")
     @PostMapping
@@ -39,7 +42,8 @@ class ComparisonController(private val comparisonService: ComparisonService) {
     ): Comparison {
         log.info(
             "Действие пользователя {}: создание сравнения из {} экспериментов",
-            currentUser.email, request.experimentIds.size,
+            currentUser.email,
+            request.experimentIds.size,
         )
         return comparisonService.create(request.experimentIds, currentUser.id)
     }

@@ -15,8 +15,16 @@ import java.util.UUID
 interface ValidatorRepository {
     /** Если modelTemplateId != null, возвращает только валидаторы этой модели. */
     fun findAll(modelTemplateId: UUID? = null): List<Validator>
+
     fun findById(id: UUID): Validator?
-    fun save(validator: Validator, modelTemplateId: UUID, createdBy: UUID?): Validator
+
+    fun save(
+        validator: Validator,
+        modelTemplateId: UUID,
+        createdBy: UUID?,
+    ): Validator
+
     fun update(validator: Validator): Validator
+
     fun deleteById(id: UUID)
 }

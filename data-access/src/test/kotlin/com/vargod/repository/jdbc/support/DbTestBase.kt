@@ -19,15 +19,29 @@ import javax.sql.DataSource
  * миграциями Flyway, что и в production.
  */
 object TestDatabase {
-    private val server: EmbeddedPostgres = EmbeddedPostgres.builder().start()
+    private val server: EmbeddedPostgres? =
+        if (System.getenv("TEST_DB_URL").isNullOrBlank()) {
+            EmbeddedPostgres.builder().start()
+        } else {
+            null
+        }
 
-    val dataSource: DataSource = DataSourceFactory.postgres(
-        server.getJdbcUrl("postgres", "postgres"), "postgres", "postgres",
-    )
+    val dataSource: DataSource =
+        System.getenv("TEST_DB_URL")?.takeIf { it.isNotBlank() }?.let { url ->
+            DataSourceFactory.postgres(
+                url,
+                System.getenv("TEST_DB_USER") ?: "postgres",
+                System.getenv("TEST_DB_PASSWORD") ?: "postgres",
+            )
+        } ?: DataSourceFactory.postgres(
+            server!!.getJdbcUrl("postgres", "postgres"),
+            "postgres",
+            "postgres",
+        )
 
     init {
         SchemaInitializer(dataSource).initialize()
-        Runtime.getRuntime().addShutdownHook(Thread { server.close() })
+        server?.let { pg -> Runtime.getRuntime().addShutdownHook(Thread { pg.close() }) }
     }
 }
 
@@ -41,7 +55,6 @@ object TestDatabase {
 @Epic("Data access")
 @ResourceLock("postgres")
 abstract class DbTestBase {
-
     protected val dataSource: DataSource = TestDatabase.dataSource
     protected val codec = JsonCodec()
 
@@ -60,35 +73,41 @@ abstract class DbTestBase {
     /** Пользователь с заданным id: experiments.user_id ссылается на users (FK). */
     protected fun givenUser(id: UUID) {
         dataSource.connection.use { conn ->
-            conn.prepareStatement(
-                "INSERT INTO users (id, email, password_hash, role, created_at) VALUES (?, ?, '!INVALID', 'RESEARCHER', NOW())",
-            ).use { ps ->
-                ps.setObject(1, id)
-                ps.setString(2, "user-$id@vargod.test")
-                ps.executeUpdate()
-            }
+            conn
+                .prepareStatement(
+                    "INSERT INTO users (id, email, password_hash, role, created_at) VALUES (?, ?, '!INVALID', 'RESEARCHER', NOW())",
+                ).use { ps ->
+                    ps.setObject(1, id)
+                    ps.setString(2, "user-$id@vargod.test")
+                    ps.executeUpdate()
+                }
         }
     }
 
     /** Шаблон модели: experiments.model_template_id ссылается на model_templates (FK). */
     protected fun givenModel(model: ModelTemplate) {
         dataSource.connection.use { conn ->
-            conn.prepareStatement(
-                "INSERT INTO model_templates (id, code, name, description, solver_type) VALUES (?, ?, ?, ?, ?)",
-            ).use { ps ->
-                ps.setObject(1, model.id)
-                ps.setString(2, model.code)
-                ps.setString(3, model.name)
-                ps.setString(4, model.description)
-                ps.setString(5, model.solverType)
-                ps.executeUpdate()
-            }
+            conn
+                .prepareStatement(
+                    "INSERT INTO model_templates (id, code, name, description, solver_type) VALUES (?, ?, ?, ?, ?)",
+                ).use { ps ->
+                    ps.setObject(1, model.id)
+                    ps.setString(2, model.code)
+                    ps.setString(3, model.name)
+                    ps.setString(4, model.description)
+                    ps.setString(5, model.solverType)
+                    ps.executeUpdate()
+                }
         }
     }
 
-    protected fun rowCount(table: String): Int = dataSource.connection.use { conn ->
-        conn.createStatement().use { st ->
-            st.executeQuery("SELECT COUNT(*) FROM $table").use { rs -> rs.next(); rs.getInt(1) }
+    protected fun rowCount(table: String): Int =
+        dataSource.connection.use { conn ->
+            conn.createStatement().use { st ->
+                st.executeQuery("SELECT COUNT(*) FROM $table").use { rs ->
+                    rs.next()
+                    rs.getInt(1)
+                }
+            }
         }
-    }
 }
